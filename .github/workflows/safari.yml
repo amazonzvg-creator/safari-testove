@@ -1,0 +1,154 @@
+name: Safari тестове
+
+on:
+  workflow_dispatch:
+    inputs:
+      rezhim:
+        description: "sayt = тестовия сайт (иска токен); dim = локална проба на машината"
+        type: choice
+        options: [sayt, dim]
+        default: sayt
+  repository_dispatch:
+    types: [sled-kachvane]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safari-testove
+  cancel-in-progress: false
+
+env:
+  REZHIM: ${{ github.event.inputs.rezhim || 'sayt' }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  test:
+    name: ${{ matrix.ime }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ime: Safari Mac
+            rezhim_ustr: mac
+          - ime: iPhone симулатор
+            rezhim_ustr: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Програми
+        run: |
+          python -m pip install --quiet "mitmproxy==11.*" "selenium==4.*" "Appium-Python-Client==4.*"
+
+      - name: Режим дим – локална тестова страница
+        if: env.REZHIM == 'dim'
+        run: |
+          brew install --quiet ffmpeg
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=1280x720:rate=25 -f lavfi -i sine=frequency=440 -t 60 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart fixtures/test.mp4
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=320x180 -frames:v 1 fixtures/kadar.png
+          (cd fixtures && nohup python -m http.server 8000 >/tmp/http.log 2>&1 &)
+          echo "CONFIG=$GITHUB_WORKSPACE/fixtures/config-dim.json" >> "$GITHUB_ENV"
+
+      - name: Прокси за Cloudflare Access (само режим sayt)
+        if: env.REZHIM == 'sayt'
+        env:
+          TEST_URL: ${{ vars.TEST_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          if [ -z "$TEST_URL" ] || [ -z "$CF_ACCESS_CLIENT_ID" ] || [ -z "$CF_ACCESS_CLIENT_SECRET" ]; then
+            echo "::error::Липсва TEST_URL (variable) или CF_ACCESS_CLIENT_ID/SECRET (secrets)"; exit 1
+          fi
+          export ACCESS_HOST=$(python -c "import os,urllib.parse;print(urllib.parse.urlparse(os.environ['TEST_URL']).hostname)")
+          nohup mitmdump -q -s testove/access_addon.py --listen-host 127.0.0.1 --listen-port 8888 >/tmp/mitm.log 2>&1 &
+          for i in $(seq 1 30); do [ -f ~/.mitmproxy/mitmproxy-ca-cert.pem ] && break; sleep 1; done
+          sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ~/.mitmproxy/mitmproxy-ca-cert.pem
+          networksetup -listallnetworkservices | tail -n +2 | sed 's/^\*//' | while IFS= read -r usl; do
+            sudo networksetup -setwebproxy "$usl" 127.0.0.1 8888 || true
+            sudo networksetup -setsecurewebproxy "$usl" 127.0.0.1 8888 || true
+            sudo networksetup -setproxybypassdomains "$usl" localhost 127.0.0.1 || true
+          done
+          echo "TEST_URL=$TEST_URL" >> "$GITHUB_ENV"
+          echo "PROXY=1" >> "$GITHUB_ENV"
+          echo "BEZ_SNIMKI=1" >> "$GITHUB_ENV"
+          # проверка без печат на тайни: само код на отговор през проксито
+          code=$(curl -s -o /dev/null -w '%{http_code}' --proxy http://127.0.0.1:8888 --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem "$TEST_URL/")
+          echo "Тестовият сайт през проксито: HTTP $code"
+
+      - name: Safari за Mac
+        if: matrix.rezhim_ustr == 'mac'
+        run: |
+          sudo safaridriver --enable
+          python testove/pusni.py --rezhim mac
+
+      - name: iPhone симулатор + Appium
+        if: matrix.rezhim_ustr == 'ios'
+        run: |
+          npm install -g --silent appium@2
+          appium driver install xcuitest >/dev/null
+          UDID=$(xcrun simctl list devices available -j | python -c "
+          import json,sys,re
+          d=json.load(sys.stdin)['devices']
+          best=None
+          for rt,devs in d.items():
+              m=re.search(r'iOS-(\d+)-(\d+)',rt)
+              if not m: continue
+              v=(int(m.group(1)),int(m.group(2)))
+              for x in devs:
+                  if re.match(r'iPhone \d+$',x['name']) or x['name'].startswith('iPhone'):
+                      if best is None or v>best[0]: best=(v,x['udid'],x['name'])
+          print(best[1]); open('/tmp/ime','w').write(best[2]+' (iOS %d.%d)'%best[0])
+          ")
+          IME=$(cat /tmp/ime); echo "Устройство: $IME"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          if [ "${PROXY:-0}" = "1" ]; then xcrun simctl keychain "$UDID" add-root-cert ~/.mitmproxy/mitmproxy-ca-cert.pem; fi
+          nohup appium --log-level warn >/tmp/appium.log 2>&1 &
+          for i in $(seq 1 60); do curl -s http://127.0.0.1:4723/status >/dev/null && break; sleep 1; done
+          mkdir -p izhod
+          REC=""
+          if [ "${BEZ_SNIMKI:-0}" != "1" ]; then xcrun simctl io "$UDID" recordVideo --codec=h264 izhod/iphone.mp4 & REC=$!; fi
+          python testove/pusni.py --rezhim ios --udid "$UDID" --ime "$IME" || true
+          if [ -n "$REC" ]; then kill -INT $REC || true; sleep 3; fi
+
+      # Публично хранилище: при sayt се качва САМО JSON (без снимки/видео на клиентско съдържание)
+      - name: Качване на резултатите (sayt – само JSON)
+        if: always() && env.REZHIM == 'sayt'
+        uses: actions/upload-artifact@v4
+        with:
+          name: izhod-${{ matrix.rezhim_ustr }}
+          path: izhod/*.json
+          retention-days: 7
+      - name: Качване на резултатите (dim – със снимки)
+        if: always() && env.REZHIM == 'dim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: izhod-${{ matrix.rezhim_ustr }}
+          path: izhod/
+          retention-days: 7
+
+  obobshtenie:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Таблица
+        run: |
+          mkdir -p izhod
+          find art -name '*.json' -exec cp {} izhod/ \;
+          python3 testove/obobshtenie.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obobshtenie
+          path: izhod/obobshtenie.json

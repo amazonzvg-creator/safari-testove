@@ -1,0 +1,8 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тестово видео</title></head>
+<body>
+<video id="v" playsinline preload="metadata" width="640" height="360" src="test.mp4"></video><br>
+<button aria-label="Пусни" onclick="document.getElementById('v').play()">▶</button>
+<input aria-label="Превъртане" type="range" min="0" max="100" value="0" style="width:640px">
+<button aria-label="Картина в картина" onclick="const v=document.getElementById('v'); if(v.requestPictureInPicture){v.requestPictureInPicture().catch(()=>{});} else if(v.webkitSetPresentationMode){v.webkitSetPresentationMode('picture-in-picture');}">⧉</button>
+<div style="height:3000px"></div>
+</body></html>

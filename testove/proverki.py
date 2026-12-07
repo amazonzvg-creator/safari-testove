@@ -1,0 +1,230 @@
+"""Общи проверки за видео сайт – работят и със safaridriver (Mac), и с Appium (iPhone симулатор).
+
+Всяка проверка връща (ok: bool | None, бележка: str). None = не се проверява на това устройство.
+Селекторите са в config.json, за да може шаблонът да се ползва и за други проекти.
+"""
+import json
+import os
+import time
+
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.actions import interaction
+from selenium.webdriver.common.actions.action_builder import ActionBuilder
+from selenium.webdriver.common.actions.pointer_input import PointerInput
+from selenium.webdriver.common.by import By
+
+TUK = os.path.dirname(os.path.abspath(__file__))
+
+
+def zaredi_config():
+    pat = os.environ.get("CONFIG", "").strip() or os.path.join(TUK, "..", "config.json")
+    with open(pat, encoding="utf-8") as f:
+        c = json.load(f)
+    baza = os.environ.get("TEST_URL", "").strip() or c.get("baza", "")
+    if not baza:
+        raise SystemExit("Няма TEST_URL (repository variable) и няма baza в config.json")
+    c["baza"] = baza.rstrip("/")
+    return c
+
+
+def snimka(drv, papka, ime):
+    if os.environ.get("BEZ_SNIMKI") == "1":  # режим sayt в публично хранилище – без снимки на клиентско съдържание
+        return
+    os.makedirs(papka, exist_ok=True)
+    try:
+        drv.save_screenshot(os.path.join(papka, ime + ".png"))
+    except Exception:
+        pass
+
+
+def chakai(drv, js, sek=30, stapka=0.25):
+    kray = time.time() + sek
+    while time.time() < kray:
+        try:
+            if drv.execute_script(js):
+                return True
+        except Exception:
+            pass
+        time.sleep(stapka)
+    return False
+
+
+def zarezhdane(drv, c, pat):
+    drv.get(c["baza"] + pat)
+    chakai(drv, "return document.readyState === 'complete'", 40)
+    time.sleep(1.5)
+    zaglavie = drv.title or ""
+    if "cloudflareaccess" in (drv.current_url or "") or "Sign in" in zaglavie:
+        return False, "спира на Cloudflare Access (няма/грешен токен)"
+    # без заглавие в бележката: хранилището е публично, а заглавията може да са имена на клиенти
+    return True, "отворена"
+
+
+def kartinki(drv, c):
+    """Картинките заредени ли са и останали ли са скелети след 6 с."""
+    time.sleep(6)
+    r = drv.execute_script(
+        """
+        const imgs=[...document.images].filter(i=>{const q=i.getBoundingClientRect();return q.width>20&&q.height>20&&q.top<innerHeight*2;});
+        const sch=imgs.filter(i=>i.complete&&i.naturalWidth===0).length;
+        const ok=imgs.filter(i=>i.complete&&i.naturalWidth>0).length;
+        const sk=[...document.querySelectorAll(arguments[0])].filter(e=>{const q=e.getBoundingClientRect();return q.width>0&&q.height>0&&q.top<innerHeight;}).length;
+        return {vsichki:imgs.length, ok:ok, schupeni:sch, skeleti:sk};
+        """,
+        c["selektori"]["skelet"],
+    )
+    dobre = r["vsichki"] > 0 and r["schupeni"] == 0 and r["skeleti"] == 0
+    return dobre, f"картинки {r['ok']}/{r['vsichki']}, счупени {r['schupeni']}, скелети {r['skeleti']}"
+
+
+def pusni(drv, c, sek=30):
+    """Натиска „Пусни“ (истински клик = жест на потребителя) и чака видеото да тръгне."""
+    t0 = time.time()
+    btn = drv.find_elements(By.CSS_SELECTOR, c["selektori"]["pusni"])
+    if btn:
+        try:
+            btn[0].click()
+        except Exception:
+            drv.execute_script("arguments[0].click()", btn[0])
+    tragna = chakai(drv, "const v=document.querySelector('video');return !!v&&v.currentTime>0.3", sek)
+    if not tragna:
+        # втори опит – беззвучно пускане (политиките за автоматично пускане в Safari)
+        drv.execute_script("const v=document.querySelector('video'); if(v){v.muted=true; v.play().catch(()=>{});}")
+        tragna = chakai(drv, "const v=document.querySelector('video');return !!v&&v.currentTime>0.3", 10)
+    st = drv.execute_script(
+        "const v=document.querySelector('video');return v?{src:(v.currentSrc||'').slice(0,8),rs:v.readyState,err:v.error&&v.error.code,h:v.videoHeight}:null"
+    )
+    return tragna, f"старт {time.time() - t0:.1f} с, {st}"
+
+
+def prevartane(drv):
+    r = drv.execute_async_script(
+        """
+        const done=arguments[arguments.length-1]; const v=document.querySelector('video'); const out=[];
+        (async()=>{for(const f of [0.5,0.95]){const s=performance.now(); v.currentTime=v.duration*f; let ok=false;
+          for(let i=0;i<300;i++){ if(!v.seeking&&v.readyState>=3){ok=true;break;} await new Promise(r=>setTimeout(r,100)); }
+          const c=v.currentTime; await new Promise(r=>setTimeout(r,1500));
+          out.push(Math.round(f*100)+'%:'+(ok&&v.currentTime>c?((performance.now()-s-1500)/1000).toFixed(1)+'s':'СТОИ'));}
+          done(out);})();
+        """
+    )
+    return all("СТОИ" not in x for x in r), " ".join(r)
+
+
+def pregled(drv, c):
+    """Преглед на кадъра при посочване над лентата (само с мишка – Mac)."""
+    bar = drv.find_elements(By.CSS_SELECTOR, c["selektori"]["lenta"])
+    if not bar:
+        return False, "няма лента за превъртане"
+    w = bar[0].size["width"]
+    ActionChains(drv).move_to_element_with_offset(bar[0], int(-w * 0.2), 0).pause(0.4).move_to_element_with_offset(bar[0], int(w * 0.1), 0).pause(1.5).perform()
+    n = drv.execute_script(
+        """
+        const bar=document.querySelector(arguments[0]).getBoundingClientRect();
+        return [...document.querySelectorAll('img,canvas,video,div')].filter(e=>{const q=e.getBoundingClientRect();const s=getComputedStyle(e);
+          return q.bottom<=bar.top+2&&q.bottom>bar.top-220&&q.width>60&&q.width<420&&q.height>30&&s.opacity!=='0'&&s.visibility!=='hidden'&&(e.tagName!=='DIV'||s.backgroundImage!=='none');}).length;
+        """,
+        c["selektori"]["lenta"],
+    )
+    return n > 0, f"{n} елемент(а) с кадър над лентата"
+
+
+def mini_pleyar(drv):
+    for _ in range(6):
+        drv.execute_script("window.scrollBy(0, 300)")
+        time.sleep(0.3)
+    time.sleep(2.5)
+    r = drv.execute_script(
+        """const v=document.querySelector('video'); const q=v.getBoundingClientRect();
+        return {w:Math.round(q.width),h:Math.round(q.height),l:Math.round(q.left),t:Math.round(q.top),iw:innerWidth,ih:innerHeight,pauza:v.paused};"""
+    )
+    ok = 50 < r["w"] < r["iw"] * 0.75 and r["t"] > r["ih"] * 0.3 and r["t"] + r["h"] <= r["ih"] + 2 and r["l"] + r["w"] > r["iw"] * 0.55
+    drv.execute_script("window.scrollTo(0,0)")
+    time.sleep(1)
+    return ok, f"{r['w']}x{r['h']} @{r['l']},{r['t']} (екран {r['iw']}x{r['ih']}), {'пауза' if r['pauza'] else 'върви'}"
+
+
+def pip(drv, c):
+    btn = drv.find_elements(By.CSS_SELECTOR, c["selektori"]["pip"])
+    podkrepa = drv.execute_script(
+        "const v=document.querySelector('video');return {std:!!document.pictureInPictureEnabled, webkit:!!(v&&v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture'))}"
+    )
+    if not btn:
+        return False, f"няма бутон картина в картина (браузърът поддържа: {podkrepa})"
+    try:
+        btn[0].click()
+    except Exception as e:
+        return False, f"бутонът не се натиска: {str(e)[:60]}"
+    vleze = chakai(drv, "const v=document.querySelector('video');return !!document.pictureInPictureElement||(v&&v.webkitPresentationMode==='picture-in-picture')", 5)
+    drv.execute_script(
+        "try{if(document.pictureInPictureElement)document.exitPictureInPicture();const v=document.querySelector('video');if(v&&v.webkitPresentationMode==='picture-in-picture')v.webkitSetPresentationMode('inline');}catch(e){}"
+    )
+    return vleze, ("влезе в картина в картина" if vleze else "бутон има, но не влезе") + f" (поддръжка {podkrepa})"
+
+
+def _tap(drv, el, fx, n):
+    """n бързи докосвания с истински W3C touch събития върху елемента (относително място fx по ширина)."""
+    w = el.size["width"]
+    x = int(w * (fx - 0.5))
+    ab = ActionBuilder(drv, mouse=PointerInput(interaction.POINTER_TOUCH, "prast"))
+    for i in range(n):
+        ab.pointer_action.move_to(el, x, 0).pointer_down().pause(0.05).pointer_up()
+        if i < n - 1:
+            ab.pointer_action.pause(0.12)
+    ab.perform()
+
+
+def dvoen_tap(drv):
+    """Двоен тап ±15 с (само сензорни устройства)."""
+    v = drv.find_element(By.CSS_SELECTOR, "video")
+    drv.execute_script("const v=document.querySelector('video'); v.currentTime=v.duration*0.4;")
+    time.sleep(2)
+    t = lambda: drv.execute_script("return document.querySelector('video').currentTime")
+    rez = {}
+    try:
+        a = t(); _tap(drv, v, 0.85, 2); time.sleep(1); rez["desno"] = round(t() - a, 1)
+        a = t(); _tap(drv, v, 0.85, 4); time.sleep(1); rez["desno_4"] = round(t() - a, 1)
+        a = t(); _tap(drv, v, 0.15, 2); time.sleep(1); rez["lyavo"] = round(t() - a, 1)
+    except Exception as e:
+        return None, f"докосванията не се изпълниха в този драйвер: {str(e)[:80]}"
+    ok = 12 <= rez["desno"] <= 19 and rez["desno_4"] >= 35 and -19 <= rez["lyavo"] <= -10
+    return ok, f"дясно {rez['desno']:+} с, 4 тапа {rez['desno_4']:+} с, ляво {rez['lyavo']:+} с"
+
+
+def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
+    """Пуска всички проверки за едно устройство и връща списък с резултати."""
+    rez = []
+    samo = c.get("samo")  # по желание: само тези проверки (напр. в режим „дим“)
+
+    def zapishi(ime, fn):
+        if samo and not any(ime.startswith(x) for x in samo):
+            return True
+        t0 = time.time()
+        try:
+            ok, bel = fn()
+        except Exception as e:  # една счупена проверка не спира останалите
+            ok, bel = False, "грешка: " + str(e).split("\n")[0][:120]
+        rez.append({"ustroystvo": ustroystvo, "proverka": ime, "ok": ok, "belezhka": bel, "sek": round(time.time() - t0, 1)})
+        snimka(drv, papka, f"{len(rez):02d}-{ime}")
+        print(f"[{ustroystvo}] {ime}: {'OK' if ok else ('н/п' if ok is None else 'ПРОБЛЕМ')} – {bel}", flush=True)
+        return ok
+
+    for ime, pat in c["stranitsi"].items():
+        if ime == "video":
+            continue
+        zapishi("страница " + ime, lambda pat=pat: zarezhdane(drv, c, pat))
+        if ime == c.get("kartinki_na", "nachalo"):
+            zapishi("картинки и скелети", lambda: kartinki(drv, c))
+
+    if not zapishi("видео страница", lambda: zarezhdane(drv, c, c["stranitsi"]["video"])):
+        return rez
+    if not zapishi("видео тръгва", lambda: pusni(drv, c)):
+        return rez
+    zapishi("превъртане 50/95%", lambda: prevartane(drv))
+    if sensoren:
+        zapishi("двоен тап ±15 с", lambda: dvoen_tap(drv))
+    else:
+        zapishi("преглед на кадъра", lambda: pregled(drv, c))
+    zapishi("мини-плейър при скрол", lambda: mini_pleyar(drv))
+    zapishi("картина в картина", lambda: pip(drv, c))
+    return rez

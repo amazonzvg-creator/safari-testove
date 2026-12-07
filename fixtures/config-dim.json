@@ -1,0 +1,13 @@
+{
+  "_obyasnenie": "Режим „дим“: локална тестова страница на самата Mac машина – доказва, че Safari, симулаторът и проксито работят, без токен и без истинския сайт.",
+  "baza": "http://localhost:8000",
+  "stranitsi": { "nachalo": "/index.html", "video": "/video.html" },
+  "kartinki_na": "nachalo",
+  "samo": ["страница", "картинки", "видео", "превъртане", "картина в картина"],
+  "selektori": {
+    "pusni": "button[aria-label*='Пусни']",
+    "lenta": "input[aria-label*='Превъртане']",
+    "pip": "button[aria-label*='Картина']",
+    "skelet": "[class*='skeleton' i]"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_obyasnenie": "Шаблон: за друг проект смени само baza (или repository variable TEST_URL), страниците и селекторите. Тайни НЕ се пишат тук.",
+  "baza": "",
+  "stranitsi": {
+    "nachalo": "/",
+    "tarsachka": "/search?q=%D1%81%D0%B2%D0%B0%D1%82%D0%B1%D0%B0",
+    "vhod": "/login",
+    "registratsiya": "/register",
+    "video": "/video/58572665-f533-4f27-a0eb-74eca79cd3a7/firmeno-parti-walltopia-2025"
+  },
+  "kartinki_na": "nachalo",
+  "selektori": {
+    "pusni": "button[aria-label*='Пусни']",
+    "lenta": "input[aria-label*='Превъртане']",
+    "pip": "button[aria-label*='картина' i], button[aria-label*='Картина']",
+    "skelet": "[class*='skeleton' i], [class*='animate-pulse']"
+  }
+}
