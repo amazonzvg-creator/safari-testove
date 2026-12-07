@@ -28,7 +28,7 @@ env:
 jobs:
   test:
     name: ${{ matrix.ime }}
-    runs-on: macos-latest
+    runs-on: ${{ vars.MAC_RUNNER || 'macos-15-intel' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
