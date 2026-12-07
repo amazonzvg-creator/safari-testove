@@ -1,0 +1,48 @@
+{
+ "rezhim": "ios",
+ "sek": 467,
+ "rezultati": [
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница nachalo",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 9.0
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "картинки и скелети",
+   "ok": true,
+   "belezhka": "картинки 0/5, счупени 0, скелети 0",
+   "sek": 6.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница tarsachka",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 8.5
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница vhod",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 3.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница registratsiya",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 2.9
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео страница",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 3.0
+  }
+ ]
+}

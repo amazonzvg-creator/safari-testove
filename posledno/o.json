@@ -1,7 +1,43 @@
 {
- "protsent": 0,
- "ok": 0,
- "proverimi": 0,
- "problemi": [],
+ "protsent": 71,
+ "ok": 12,
+ "proverimi": 17,
+ "problemi": [
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница tarsachka",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 8.5
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница vhod",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 3.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница registratsiya",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 2.9
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео страница",
+   "ok": false,
+   "belezhka": "спира на Cloudflare Access (няма/грешен токен)",
+   "sek": 3.0
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "преглед на кадъра",
+   "ok": false,
+   "belezhka": "грешка: Message: ; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooti",
+   "sek": 0.0
+  }
+ ],
  "np": 0
 }
