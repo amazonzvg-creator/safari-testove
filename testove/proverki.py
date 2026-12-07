@@ -116,8 +116,26 @@ def pregled(drv, c):
     bar = drv.find_elements(By.CSS_SELECTOR, c["selektori"]["lenta"])
     if not bar:
         return False, "няма лента за превъртане"
-    w = bar[0].size["width"]
-    ActionChains(drv).move_to_element_with_offset(bar[0], int(-w * 0.2), 0).pause(0.4).move_to_element_with_offset(bar[0], int(w * 0.1), 0).pause(1.5).perform()
+    # Safari (safaridriver) отказва „посочване“ върху скрита/прозрачна лента, затова:
+    # 1) посочваме видеото (лентата се показва), 2) местим мишката по координати в прозореца.
+    vid = drv.find_elements(By.CSS_SELECTOR, "video")
+    drv.execute_script("arguments[0].scrollIntoView({block:'center'})", vid[0] if vid else bar[0])
+    time.sleep(0.5)
+    if vid:
+        ActionChains(drv).move_to_element(vid[0]).pause(0.6).perform()
+    r = drv.execute_script(
+        "const q=document.querySelector(arguments[0]).getBoundingClientRect();return [q.left,q.top,q.width,q.height];",
+        c["selektori"]["lenta"],
+    )
+    if not r or r[2] < 10:
+        return False, "лентата няма размер след посочване на видеото"
+    y = int(r[1] + r[3] / 2)
+    ab = ActionBuilder(drv)
+    ab.pointer_action.move_to_location(int(r[0] + r[2] * 0.3), y)
+    ab.pointer_action.pause(0.4)
+    ab.pointer_action.move_to_location(int(r[0] + r[2] * 0.6), y)
+    ab.pointer_action.pause(1.5)
+    ab.perform()
     n = drv.execute_script(
         """
         const bar=document.querySelector(arguments[0]).getBoundingClientRect();

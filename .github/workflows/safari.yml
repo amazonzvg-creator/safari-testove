@@ -93,6 +93,9 @@ jobs:
 
       - name: iPhone симулатор + Appium
         if: matrix.rezhim_ustr == 'ios'
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: |
           npm install -g --silent appium@latest > /tmp/npm.log 2>&1 || { echo "::error::npm appium: $(tail -3 /tmp/npm.log | tr '\n' ' ' | cut -c1-300)"; exit 1; }
           echo "Appium $(appium --version)"
@@ -121,6 +124,16 @@ jobs:
           mkdir -p izhod
           REC=""
           if [ "${BEZ_SNIMKI:-0}" != "1" ]; then xcrun simctl io "$UDID" recordVideo --codec=h264 izhod/iphone.mp4 & REC=$!; fi
+          # iOS симулаторът не ползва системното прокси → обратно прокси на 127.0.0.1:8899 със заглавките на Access
+          if [ "${PROXY:-0}" = "1" ]; then
+            export ACCESS_HOST=$(python -c "import os,urllib.parse;print(urllib.parse.urlparse(os.environ['TEST_URL']).hostname)")
+            export LOCAL_BASE=http://127.0.0.1:8899
+            nohup mitmdump -q -s testove/reverse_addon.py --mode "reverse:$TEST_URL" --listen-host 127.0.0.1 --listen-port 8899 >/tmp/mitm-rev.log 2>&1 &
+            for i in $(seq 1 30); do curl -s -o /dev/null --noproxy '*' http://127.0.0.1:8899/ && break; sleep 1; done
+            code=$(curl -s -o /dev/null -w '%{http_code}' --noproxy '*' http://127.0.0.1:8899/api/health)
+            echo "::notice::Обратно прокси за iPhone: /api/health HTTP $code"
+            export TEST_URL=$LOCAL_BASE
+          fi
           python testove/pusni.py --rezhim ios --udid "$UDID" --ime "$IME" || echo "::warning::pusni.py ios върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
           if [ -n "$REC" ]; then kill -INT $REC || true; sleep 3; fi
 
