@@ -94,8 +94,9 @@ jobs:
       - name: iPhone симулатор + Appium
         if: matrix.rezhim_ustr == 'ios'
         run: |
-          npm install -g --silent appium@2
-          appium driver install xcuitest >/dev/null
+          npm install -g --silent appium@latest > /tmp/npm.log 2>&1 || { echo "::error::npm appium: $(tail -3 /tmp/npm.log | tr '\n' ' ' | cut -c1-300)"; exit 1; }
+          echo "Appium $(appium --version)"
+          appium driver install xcuitest > /tmp/drv.log 2>&1 || { echo "::error::xcuitest: $(tail -5 /tmp/drv.log | tr '\n' ' ' | cut -c1-400)"; exit 1; }
           UDID=$(xcrun simctl list devices available -j | python -c "
           import json,sys,re
           d=json.load(sys.stdin)['devices']
@@ -107,10 +108,12 @@ jobs:
               for x in devs:
                   if re.match(r'iPhone \d+$',x['name']) or x['name'].startswith('iPhone'):
                       if best is None or v>best[0]: best=(v,x['udid'],x['name'])
+          if best is None: print(''); open('/tmp/ime','w').write('няма'); sys.exit(0)
           print(best[1]); open('/tmp/ime','w').write(best[2]+' (iOS %d.%d)'%best[0])
           ")
           IME=$(cat /tmp/ime); echo "Устройство: $IME"
           xcrun simctl boot "$UDID" || true
+          [ -n "$UDID" ] || { echo "::error::Няма наличен iPhone симулатор"; exit 1; }
           xcrun simctl bootstatus "$UDID" -b
           if [ "${PROXY:-0}" = "1" ]; then xcrun simctl keychain "$UDID" add-root-cert ~/.mitmproxy/mitmproxy-ca-cert.pem; fi
           nohup appium --log-level warn >/tmp/appium.log 2>&1 &
@@ -118,7 +121,7 @@ jobs:
           mkdir -p izhod
           REC=""
           if [ "${BEZ_SNIMKI:-0}" != "1" ]; then xcrun simctl io "$UDID" recordVideo --codec=h264 izhod/iphone.mp4 & REC=$!; fi
-          python testove/pusni.py --rezhim ios --udid "$UDID" --ime "$IME" || true
+          python testove/pusni.py --rezhim ios --udid "$UDID" --ime "$IME" || echo "::warning::pusni.py ios върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
           if [ -n "$REC" ]; then kill -INT $REC || true; sleep 3; fi
 
       # Публично хранилище: при sayt се качва САМО JSON (без снимки/видео на клиентско съдържание)
@@ -151,6 +154,7 @@ jobs:
       - name: Таблица
         run: |
           mkdir -p izhod
+          mkdir -p art
           find art -name '*.json' -exec cp {} izhod/ \;
           python3 testove/obobshtenie.py
       - uses: actions/upload-artifact@v4
