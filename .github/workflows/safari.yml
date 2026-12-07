@@ -10,6 +10,9 @@ on:
         default: sayt
   repository_dispatch:
     types: [sled-kachvane]
+  push:
+    branches: [main]
+    paths: ["testove/**", "config.json", ".github/workflows/**", "fixtures/**"]
 
 permissions:
   contents: read
@@ -138,6 +141,8 @@ jobs:
     needs: test
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # само за клон „rezultati“ (JSON с ОК/проблем, без снимки)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -152,3 +157,12 @@ jobs:
         with:
           name: obobshtenie
           path: izhod/obobshtenie.json
+      - name: Резултат в клон rezultati (за четене без Actions API)
+        run: |
+          git config user.name "safari-testove"; git config user.email "actions@users.noreply.github.com"
+          cp izhod/obobshtenie.json /tmp/o.json; cp izhod/*.json /tmp/ 2>/dev/null || true
+          git fetch --depth 1 origin rezultati 2>/dev/null && git checkout -q -B rezultati FETCH_HEAD || git checkout -q --orphan rezultati
+          git rm -rq --cached . 2>/dev/null || true; find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p posledno; cp /tmp/*.json posledno/ 2>/dev/null || true
+          echo "{\"run\": \"${{ github.run_id }}\", \"rezhim\": \"${{ env.REZHIM }}\", \"sha\": \"${{ github.sha }}\"}" > posledno/pusk.json
+          git add posledno && git commit -qm "Резултат ${{ github.run_id }} (${{ env.REZHIM }})" && git push -q origin HEAD:rezultati
