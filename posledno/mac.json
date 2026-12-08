@@ -1,13 +1,13 @@
 {
  "rezhim": "mac",
- "sek": 55,
+ "sek": 58,
  "rezultati": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.3
+   "sek": 6.4
   },
   {
    "ustroystvo": "Safari Mac",
@@ -21,28 +21,28 @@
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.7
+   "sek": 3.1
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.6
+   "sek": 4.9
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.9
+   "sek": 3.2
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.4
+   "sek": 2.9
   },
   {
    "ustroystvo": "Safari Mac",
@@ -55,15 +55,15 @@
    "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:0.7s 95%:0.8s",
-   "sek": 4.5
+   "belezhka": "50%:1.3s 95%:1.0s",
+   "sek": 5.4
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "преглед на кадъра",
    "ok": true,
    "belezhka": "3 елемент(а) с кадър над лентата",
-   "sek": 3.9
+   "sek": 4.0
   },
   {
    "ustroystvo": "Safari Mac",
@@ -77,7 +77,7 @@
    "proverka": "картина в картина",
    "ok": true,
    "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.1
+   "sek": 0.2
   }
  ]
 }

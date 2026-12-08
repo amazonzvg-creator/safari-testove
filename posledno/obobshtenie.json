@@ -1,28 +1,14 @@
 {
- "protsent": 86,
- "ok": 18,
+ "protsent": 95,
+ "ok": 20,
  "proverimi": 21,
  "problemi": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "картинки и скелети",
-   "ok": false,
-   "belezhka": "картинки 0/0, счупени 0, скелети 0",
-   "sek": 6.2
-  },
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": false,
-   "belezhka": "дясно +0.0 с, 4 тапа +15.0 с, ляво +0.0 с",
-   "sek": 30.1
-  },
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "мини-плейър при скрол",
-   "ok": false,
-   "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
-   "sek": 7.4
+   "belezhka": "дясно +0.0 с, 4 тапа +13.6 с, ляво -0.6 с",
+   "sek": 41.1
   }
  ],
  "np": 1
