@@ -114,7 +114,11 @@ def pusni(drv, c, sek=30):
             " e500:/\\b50[0-9]\\b|Нещо се обърка|Възникна грешка|Internal Server/i.test(document.body.innerText||''),"
             " access:/cloudflareaccess|Cloudflare Access/i.test(document.body.innerText+location.href)}"
         )
-        bel += f", диагн. {d}, {d2}"
+        try:
+            md = drv.execute_script("try{return JSON.stringify(window.__mrDiag||null).slice(0,400)}catch(e){return 'грешка'}")
+        except Exception as e:
+            md = type(e).__name__
+        bel += f", диагн. {d}, {d2}, mrDiag={md}"
         try:  # грешки от конзолата на Safari (само на iPhone през Appium); адресите се махат – хранилището е публично
             import re as _re
             logs = [x for x in drv.execute("getLog", {"type": "safariConsole"})["value"] if str(x.get("level", "")).upper() in ("SEVERE", "ERROR")]
@@ -131,6 +135,11 @@ def pusni(drv, c, sek=30):
             bel += f", конзола: {msg or 'няма грешки'}"
         except Exception as e:
             bel += f", конзола: недостъпна ({type(e).__name__})"
+    if tragna:
+        try:
+            bel += ", mrDiag=" + str(drv.execute_script("try{return JSON.stringify(window.__mrDiag||null).slice(0,300)}catch(e){return null}"))
+        except Exception:
+            pass
     return tragna, bel
 
 
