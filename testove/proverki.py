@@ -118,7 +118,16 @@ def pusni(drv, c, sek=30):
         try:  # грешки от конзолата на Safari (само на iPhone през Appium); адресите се махат – хранилището е публично
             import re as _re
             logs = [x for x in drv.execute("getLog", {"type": "safariConsole"})["value"] if str(x.get("level", "")).upper() in ("SEVERE", "ERROR")]
-            msg = [_re.sub(r"(https?:)?//[^\s'\"]+", "<адрес>", str(x.get("message", "")))[:140] for x in logs[-5:]]
+            # само пътят на файла (напр. /_next/static/chunks/x.js) – без домейн; ред и колона – за намиране на мястото
+            def _kratko(x):
+                try:
+                    m = json.loads(x.get("message", "{}"))
+                except Exception:
+                    m = {"text": str(x.get("message", ""))}
+                txt = _re.sub(r"(https?:)?//[^\s'\"/]+", "", str(m.get("text", "")))[:110]
+                url = _re.sub(r"^(https?:)?//[^/]+", "", str(m.get("url", "")))[:90]
+                return f"{txt} @ {url}:{m.get('line')}:{m.get('column')}"
+            msg = [_kratko(x) for x in logs[-6:]]
             bel += f", конзола: {msg or 'няма грешки'}"
         except Exception as e:
             bel += f", конзола: недостъпна ({type(e).__name__})"
