@@ -265,6 +265,26 @@ def dvoen_tap(drv):
     return ok, f"дясно {rez['desno']:+} с, 4 тапа {rez['desno_4']:+} с, ляво {rez['lyavo']:+} с"
 
 
+def zvuk(drv, sensoren):
+    """Плъзгач за звука: на Mac трябва да го има и да сменя силата; на iPhone силата е само за четене –
+    плъзгачът трябва да липсва, а бутонът за спиране на звука да работи."""
+    r = drv.execute_script(
+        """const v=document.querySelector('video'); const t=v.volume; v.volume=0.5; const smenia=Math.abs(v.volume-0.5)<0.01; v.volume=t;
+        const pl=document.querySelector('input[type=range][data-mr-vol]');
+        const bt=document.querySelector('button[aria-label*="звука"]');
+        let ok_pl=null; if(pl&&smenia){ const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; s.call(pl,'0.3');
+          pl.dispatchEvent(new Event('input',{bubbles:true})); pl.dispatchEvent(new Event('change',{bubbles:true})); ok_pl=Math.abs(v.volume-0.3)<0.06; }
+        let ok_bt=null; if(bt){ const m=v.muted; bt.click(); ok_bt=(v.muted!==m); if(v.muted!==m) bt.click(); }
+        return {smenia:smenia, plazgach:!!pl, plazgach_raboti:ok_pl, buton:!!bt, buton_raboti:ok_bt};"""
+    )
+    if r["smenia"]:
+        ok = r["plazgach"] and r["plazgach_raboti"] is True
+    else:
+        # iPhone/iPad: силата е само за четене → без плъзгач; бутонът „спри звука“ трябва да работи
+        ok = (not r["plazgach"]) and r["buton"]
+    return ok, f"{r}"
+
+
 def stek(drv, c):
     """Диагностика: зарежда началото, слага „уши“ за грешки и минава към видеото с клиентска навигация,
     за да хване стека на грешката (без домейни – хранилището е публично)."""
@@ -344,6 +364,7 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
         zapishi("двоен тап ±15 с", lambda: dvoen_tap(drv))
     else:
         zapishi("преглед на кадъра", lambda: pregled(drv, c))
+    zapishi("плъзгач за звука", lambda: zvuk(drv, sensoren))
     zapishi("мини-плейър при скрол", lambda: mini_pleyar(drv))
     zapishi("картина в картина", lambda: pip(drv, c))
     return rez
