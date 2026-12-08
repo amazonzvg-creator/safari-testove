@@ -264,12 +264,16 @@ def stek(drv, c):
         c["stranitsi"]["video"],
     )
     time.sleep(15)
-    gr = drv.execute_script("return window.__gr||null") 
+    gr = drv.execute_script("return window.__gr||null")
+    sast = drv.execute_script(
+        "return {path:location.pathname.slice(0,30), video:document.querySelectorAll('video').length,"
+        " e500:/Нещо се обърка/.test(document.body.innerText||'')}"
+    )
     if gr is None:
-        return None, f"навигация {nav}: страницата се презареди – няма стек"
+        return None, f"навигация {nav}: страницата се презареди – няма стек; след това {sast}"
     import re as _re
     gr = [_re.sub(r"(https?:)?//[^/\s]+", "", g) for g in gr]
-    return None, f"навигация {nav}, грешки {len(gr)}: " + " || ".join(gr)[:1800]
+    return None, f"навигация {nav}, след това {sast}, грешки {len(gr)}: " + " || ".join(gr)[:1800]
 
 
 def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
