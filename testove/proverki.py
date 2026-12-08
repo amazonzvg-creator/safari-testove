@@ -108,12 +108,16 @@ def pusni(drv, c, sek=30):
         d2 = drv.execute_script(
             "return {buttons:document.querySelectorAll('button').length, iframes:document.querySelectorAll('iframe').length,"
             " player:document.querySelectorAll('[class*=player i],[data-player]').length, text:(document.body.innerText||'').length,"
-            " ready:document.readyState, proto:location.protocol}"
+            " ready:document.readyState, proto:location.protocol,"
+            " appErr:/Application error|client-side exception/i.test(document.body.innerText||''),"
+            " e404:/\\b404\\b|не е намер|not found/i.test(document.body.innerText||''),"
+            " e500:/\\b50[0-9]\\b|Нещо се обърка|Възникна грешка|Internal Server/i.test(document.body.innerText||''),"
+            " access:/cloudflareaccess|Cloudflare Access/i.test(document.body.innerText+location.href)}"
         )
         bel += f", диагн. {d}, {d2}"
         try:  # грешки от конзолата на Safari (само на iPhone през Appium); адресите се махат – хранилището е публично
             import re as _re
-            logs = [x for x in drv.get_log("safariConsole") if str(x.get("level", "")).upper() in ("SEVERE", "ERROR")]
+            logs = [x for x in drv.execute("getLog", {"type": "safariConsole"})["value"] if str(x.get("level", "")).upper() in ("SEVERE", "ERROR")]
             msg = [_re.sub(r"(https?:)?//[^\s'\"]+", "<адрес>", str(x.get("message", "")))[:140] for x in logs[-5:]]
             bel += f", конзола: {msg or 'няма грешки'}"
         except Exception as e:
