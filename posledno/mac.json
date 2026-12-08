@@ -1,13 +1,83 @@
 {
  "rezhim": "mac",
- "sek": 34,
+ "sek": 60,
  "rezultati": [
   {
-   "ustroystvo": "mac",
-   "proverka": "пускане на браузъра",
-   "ok": false,
-   "belezhka": "Message: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible local Safari and wai",
-   "sek": 0
+   "ustroystvo": "Safari Mac",
+   "proverka": "страница nachalo",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 8.2
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "картинки и скелети",
+   "ok": true,
+   "belezhka": "картинки 24/24, счупени 0, скелети 0",
+   "sek": 6.1
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "страница tarsachka",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 2.7
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "страница vhod",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 2.4
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "страница registratsiya",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 3.8
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "видео страница",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 3.3
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "видео тръгва",
+   "ok": true,
+   "belezhka": "старт 2.8 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}",
+   "sek": 2.8
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "превъртане 50/95%",
+   "ok": true,
+   "belezhka": "50%:0.9s 95%:1.0s",
+   "sek": 5.0
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "преглед на кадъра",
+   "ok": true,
+   "belezhka": "3 елемент(а) с кадър над лентата",
+   "sek": 3.9
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "мини-плейър при скрол",
+   "ok": true,
+   "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
+   "sek": 6.3
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "картина в картина",
+   "ok": true,
+   "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
+   "sek": 0.3
   }
  ]
 }
