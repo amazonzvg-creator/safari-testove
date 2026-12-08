@@ -1,15 +1,7 @@
 {
- "protsent": 94,
- "ok": 17,
- "proverimi": 18,
- "problemi": [
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "видео тръгва",
-   "ok": false,
-   "belezhka": "старт 40.6 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 2, 'iframes': 0, 'player': 0, 'text': 258, 'ready': 'complete', 'proto': 'http:', 'appErr': False, 'e404': False, 'e500': True, 'access': False}, конзола: ['TurnstileError: [Cloudflare Turnstile] Error: 110200. @ /turnstile/v0/g/8eb8d769d22a/api.js:2:17339', 'Blocked a frame with origin \"\" from accessing a frame with origin \"\".  The frame requesting access has a proto @ /cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/438q3/0x4AAAAAAGj_MLdE8SDxIzKQ/dark/fb:1:647883', 'Failed to load resource: the server responded with a status of 400 () @ /cdn-cgi/challenge-platform/h/g/fo/465492787:1796718918:AhKMaDIfX0LC_U7f5Nl_XzZ94wSWJSW_6G:0:0', 'TurnstileError: [Cloudflare Turnstile] Error: 110200. @ /turnstile/v0/g/8eb8d769d22a/api.js:2:17339', 'RangeError: length cannot be negative @ /_next/static/chunks/3j-hj0qiz-ov2.js:31:6919', 'страница: @ /_next/static/chunks/2_v6lkmve-1wv.js:1:274']",
-   "sek": 40.8
-  }
- ],
- "np": 1
+ "protsent": 0,
+ "ok": 0,
+ "proverimi": 0,
+ "problemi": [],
+ "np": 0
 }
