@@ -40,8 +40,32 @@ def drayver_ios(udid, ime_ustr):
     o.set_capability("appium:wdaConnectionTimeout", 240000)
     o.set_capability("appium:safariInitialUrl", "about:blank")
     o.set_capability("appium:safariAllowPopups", True)
-    drv = webdriver.Remote("http://127.0.0.1:4723", options=o)
-    return drv, ime_ustr
+    # На по-бавните macOS машини първото пускане (строеж на WebDriverAgent) понякога къса връзката –
+    # до 3 опита; ако Appium е паднал, се пуска наново.
+    import subprocess
+    import urllib.request
+
+    posledna = None
+    for opit in range(1, 4):
+        try:
+            urllib.request.urlopen("http://127.0.0.1:4723/status", timeout=5).read()
+        except Exception:
+            print(f"Appium не отговаря – пускам го наново (опит {opit})", flush=True)
+            subprocess.Popen(["appium", "--log-level", "warn"], stdout=open("/tmp/appium.log", "a"), stderr=subprocess.STDOUT)
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen("http://127.0.0.1:4723/status", timeout=2).read()
+                    break
+                except Exception:
+                    time.sleep(1)
+        try:
+            drv = webdriver.Remote("http://127.0.0.1:4723", options=o)
+            return drv, ime_ustr
+        except Exception as e:
+            posledna = e
+            print(f"Сесия с iPhone: опит {opit} неуспешен – {str(e).splitlines()[0][:150]}", flush=True)
+            time.sleep(20)
+    raise posledna
 
 
 def main():
