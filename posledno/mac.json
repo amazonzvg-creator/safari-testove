@@ -1,83 +1,13 @@
 {
  "rezhim": "mac",
- "sek": 73,
+ "sek": 34,
  "rezultati": [
   {
-   "ustroystvo": "Safari Mac",
-   "proverka": "страница nachalo",
-   "ok": true,
-   "belezhka": "отворена",
-   "sek": 7.1
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "картинки и скелети",
-   "ok": true,
-   "belezhka": "картинки 24/24, счупени 0, скелети 0",
-   "sek": 6.2
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "страница tarsachka",
-   "ok": true,
-   "belezhka": "отворена",
-   "sek": 3.5
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "страница vhod",
-   "ok": true,
-   "belezhka": "отворена",
-   "sek": 2.3
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "страница registratsiya",
-   "ok": true,
-   "belezhka": "отворена",
-   "sek": 5.8
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "видео страница",
-   "ok": true,
-   "belezhka": "отворена",
-   "sek": 7.7
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "видео тръгва",
-   "ok": true,
-   "belezhka": "старт 6.0 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}",
-   "sek": 6.0
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "превъртане 50/95%",
-   "ok": true,
-   "belezhka": "50%:2.0s 95%:1.7s",
-   "sek": 6.7
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "преглед на кадъра",
-   "ok": true,
-   "belezhka": "3 елемент(а) с кадър над лентата",
-   "sek": 4.0
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "мини-плейър при скрол",
-   "ok": true,
-   "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
-   "sek": 6.8
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "картина в картина",
-   "ok": true,
-   "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.4
+   "ustroystvo": "mac",
+   "proverka": "пускане на браузъра",
+   "ok": false,
+   "belezhka": "Message: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible local Safari and wai",
+   "sek": 0
   }
  ]
 }
