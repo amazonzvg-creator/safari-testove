@@ -1,14 +1,14 @@
 {
- "protsent": 92,
- "ok": 11,
- "proverimi": 12,
+ "protsent": 94,
+ "ok": 17,
+ "proverimi": 18,
  "problemi": [
   {
-   "ustroystvo": "ios",
-   "proverka": "пускане на браузъра",
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-   "sek": 0
+   "belezhka": "старт 40.4 с, None",
+   "sek": 40.4
   }
  ],
  "np": 0

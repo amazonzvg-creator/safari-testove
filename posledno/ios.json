@@ -1,13 +1,55 @@
 {
  "rezhim": "ios",
- "sek": 602,
+ "sek": 692,
  "rezultati": [
   {
-   "ustroystvo": "ios",
-   "proverka": "пускане на браузъра",
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница nachalo",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 35.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "картинки и скелети",
+   "ok": true,
+   "belezhka": "картинки 5/5, счупени 0, скелети 0",
+   "sek": 19.6
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница tarsachka",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 5.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница vhod",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 6.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница registratsiya",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 5.6
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео страница",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 13.7
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-   "sek": 0
+   "belezhka": "старт 40.4 с, None",
+   "sek": 40.4
   }
  ]
 }
