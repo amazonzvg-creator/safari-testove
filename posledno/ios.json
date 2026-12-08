@@ -1,19 +1,19 @@
 {
  "rezhim": "ios",
- "sek": 588,
+ "sek": 607,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 27.6
+   "sek": 10.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
-   "ok": true,
-   "belezhka": "картинки 5/5, счупени 0, скелети 0",
+   "ok": false,
+   "belezhka": "картинки 0/0, счупени 0, скелети 0",
    "sek": 6.2
   },
   {
@@ -21,62 +21,62 @@
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.3
+   "sek": 12.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.5
+   "sek": 5.5
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 6.0
+   "sek": 7.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 11.1
+   "sek": 32.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": true,
    "belezhka": "старт 30.9 с, {'src': 'blob:htt', 'rs': 4, 'err': None, 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
-   "sek": 30.9
+   "sek": 31.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:1.9s 95%:1.7s",
-   "sek": 7.7
+   "belezhka": "50%:2.2s 95%:1.0s",
+   "sek": 6.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": false,
-   "belezhka": "дясно +23.0 с, 4 тапа +25.0 с, ляво +5.7 с",
-   "sek": 41.7
+   "belezhka": "дясно +0.0 с, 4 тапа +15.0 с, ляво +0.0 с",
+   "sek": 30.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
-   "ok": true,
-   "belezhka": "289x163 @101,539 (екран 402x714), върви",
-   "sek": 9.4
+   "ok": false,
+   "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
+   "sek": 7.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картина в картина",
-   "ok": false,
-   "belezhka": "няма бутон картина в картина (браузърът поддържа: {'std': False, 'webkit': False})",
+   "ok": null,
+   "belezhka": "браузърът не поддържа картина в картина – бутонът правилно липсва ({'std': False, 'webkit': False})",
    "sek": 0.2
   }
  ]
