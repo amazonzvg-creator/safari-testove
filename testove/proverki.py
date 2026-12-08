@@ -61,8 +61,11 @@ def zarezhdane(drv, c, pat):
 
 
 def kartinki(drv, c):
-    """Картинките заредени ли са и останали ли са скелети след 6 с."""
+    """Картинките заредени ли са и останали ли са скелети след 6 с (чака до 20 с първите картинки – бавни симулатори)."""
     time.sleep(6)
+    t0 = time.time()
+    chakai(drv, "return [...document.images].some(i=>{const q=i.getBoundingClientRect();return q.width>20&&q.height>20&&q.top<innerHeight*2&&i.complete&&i.naturalWidth>0;})", 14)
+    izch = time.time() - t0
     r = drv.execute_script(
         """
         const imgs=[...document.images].filter(i=>{const q=i.getBoundingClientRect();return q.width>20&&q.height>20&&q.top<innerHeight*2;});
@@ -74,7 +77,7 @@ def kartinki(drv, c):
         c["selektori"]["skelet"],
     )
     dobre = r["vsichki"] > 0 and r["schupeni"] == 0 and r["skeleti"] == 0
-    return dobre, f"картинки {r['ok']}/{r['vsichki']}, счупени {r['schupeni']}, скелети {r['skeleti']}"
+    return dobre, f"картинки {r['ok']}/{r['vsichki']}, счупени {r['schupeni']}, скелети {r['skeleti']}" + (f", чакане +{izch:.1f} с" if izch > 0.5 else "")
 
 
 def pusni(drv, c, sek=30):
@@ -244,15 +247,18 @@ def _tap(drv, el, fx, n):
 def dvoen_tap(drv):
     """Двоен тап ±15 с (само сензорни устройства)."""
     v = drv.find_element(By.CSS_SELECTOR, "video")
-    # пауза: така currentTime се мени само от превъртането (бавните симулатори иначе добавят секунди от пускането)
-    drv.execute_script("const v=document.querySelector('video'); v.pause(); v.currentTime=v.duration*0.4;")
+    # Видеото продължава да върви (на пауза плейърът третира тапа другояче). Превъртането се смята като
+    # промяна на currentTime МИНУС изминалото време по часовника на страницата × скоростта – бавните симулатори не пречат.
+    drv.execute_script("const v=document.querySelector('video'); v.currentTime=v.duration*0.4; v.play().catch(()=>{});")
     time.sleep(2)
-    t = lambda: drv.execute_script("return document.querySelector('video').currentTime")
+    t = lambda: drv.execute_script("const v=document.querySelector('video');return [v.currentTime, performance.now()/1000, v.paused?0:v.playbackRate]")
+    def skok(a, b):
+        return round((b[0] - a[0]) - (b[1] - a[1]) * (a[2] or b[2]), 1)
     rez = {}
     try:
-        a = t(); _tap(drv, v, 0.85, 2); time.sleep(1); rez["desno"] = round(t() - a, 1)
-        a = t(); _tap(drv, v, 0.85, 4); time.sleep(1); rez["desno_4"] = round(t() - a, 1)
-        a = t(); _tap(drv, v, 0.15, 2); time.sleep(1); rez["lyavo"] = round(t() - a, 1)
+        a = t(); _tap(drv, v, 0.85, 2); time.sleep(1); rez["desno"] = skok(a, t())
+        a = t(); _tap(drv, v, 0.85, 4); time.sleep(1); rez["desno_4"] = skok(a, t())
+        a = t(); _tap(drv, v, 0.15, 2); time.sleep(1); rez["lyavo"] = skok(a, t())
     except Exception as e:
         return None, f"докосванията не се изпълниха в този драйвер: {str(e)[:80]}"
     ok = 12 <= rez["desno"] <= 19 and rez["desno_4"] >= 30 and -19 <= rez["lyavo"] <= -12
