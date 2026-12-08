@@ -7,8 +7,8 @@
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "старт 40.4 с, None",
-   "sek": 40.4
+   "belezhka": "старт 40.4 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}",
+   "sek": 40.5
   }
  ],
  "np": 0

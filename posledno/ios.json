@@ -1,55 +1,55 @@
 {
  "rezhim": "ios",
- "sek": 692,
+ "sek": 394,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 35.1
+   "sek": 25.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
    "ok": true,
    "belezhka": "картинки 5/5, счупени 0, скелети 0",
-   "sek": 19.6
+   "sek": 6.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.3
+   "sek": 4.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 6.1
+   "sek": 4.9
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.6
+   "sek": 4.9
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 13.7
+   "sek": 10.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "старт 40.4 с, None",
-   "sek": 40.4
+   "belezhka": "старт 40.4 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}",
+   "sek": 40.5
   }
  ]
 }
