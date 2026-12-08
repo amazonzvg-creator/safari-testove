@@ -94,7 +94,19 @@ def pusni(drv, c, sek=30):
     st = drv.execute_script(
         "const v=document.querySelector('video');return v?{src:(v.currentSrc||'').slice(0,8),rs:v.readyState,err:v.error&&v.error.code,h:v.videoHeight}:null"
     )
-    return tragna, f"старт {time.time() - t0:.1f} с, {st}"
+    bel = f"старт {time.time() - t0:.1f} с, {st}"
+    if not tragna:
+        # диагностика без съдържание от сайта (публично хранилище): само броеве и възможности на браузъра
+        d = drv.execute_script(
+            """const v=document.createElement('video');
+            return {btn:document.querySelectorAll(arguments[0]).length, video:document.querySelectorAll('video').length,
+              secure:window.isSecureContext, mse:!!(window.MediaSource||window.ManagedMediaSource),
+              hls:v.canPlayType('application/vnd.apple.mpegurl'), h264:v.canPlayType('video/mp4; codecs="avc1.640028"'),
+              hevc:v.canPlayType('video/mp4; codecs="hvc1.1.6.L123.B0"'), av1:v.canPlayType('video/mp4; codecs="av01.0.08M.08"')};""",
+            c["selektori"]["pusni"],
+        )
+        bel += f", диагн. {d}"
+    return tragna, bel
 
 
 def prevartane(drv):
