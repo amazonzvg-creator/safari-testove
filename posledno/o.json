@@ -1,15 +1,22 @@
 {
- "protsent": 94,
- "ok": 17,
- "proverimi": 18,
+ "protsent": 91,
+ "ok": 20,
+ "proverimi": 22,
  "problemi": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "видео тръгва",
+   "proverka": "двоен тап ±15 с",
    "ok": false,
-   "belezhka": "старт 40.3 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 2, 'iframes': 0, 'player': 0, 'text': 258, 'ready': 'complete', 'proto': 'http:', 'appErr': False, 'e404': False, 'e500': True, 'access': False}, mrDiag=null, конзола: ['Fetch API cannot load /report?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Blocked a frame with origin \"\" from accessing a frame with origin \"\".  The frame requesting access has a proto @ /cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/ko7zj/0x4AAAAAAGj_MLdE8SDxIzKQ/dark/fb:1:661526', 'Failed to load resource: the server responded with a status of 400 () @ /cdn-cgi/challenge-platform/h/g/fo/465492787:1796718918:AhKMaDIfX0LC_U7f5Nl_XzZ94wSWJSW_6G:0:0', 'TurnstileError: [Cloudflare Turnstile] Error: 110200. @ /turnstile/v0/g/8eb8d769d22a/api.js:2:17339', 'RangeError: length cannot be negative @ /video/58572665-f533-4f27-a0eb-74eca79cd3a7/firmeno-parti-walltopia-2025:4:158', 'страница: @ /video/58572665-f533-4f27-a0eb-74eca79cd3a7/firmeno-parti-walltopia-2025:4:158']",
-   "sek": 40.4
+   "belezhka": "дясно +23.0 с, 4 тапа +25.0 с, ляво +5.7 с",
+   "sek": 41.7
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "картина в картина",
+   "ok": false,
+   "belezhka": "няма бутон картина в картина (браузърът поддържа: {'std': False, 'webkit': False})",
+   "sek": 0.2
   }
  ],
- "np": 1
+ "np": 0
 }
