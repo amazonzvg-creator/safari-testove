@@ -246,6 +246,32 @@ def dvoen_tap(drv):
     return ok, f"дясно {rez['desno']:+} с, 4 тапа {rez['desno_4']:+} с, ляво {rez['lyavo']:+} с"
 
 
+def stek(drv, c):
+    """Диагностика: зарежда началото, слага „уши“ за грешки и минава към видеото с клиентска навигация,
+    за да хване стека на грешката (без домейни – хранилището е публично)."""
+    drv.get(c["baza"] + c["stranitsi"].get("nachalo", "/"))
+    chakai(drv, "return document.readyState === 'complete'", 40)
+    time.sleep(2)
+    drv.execute_script(
+        """window.__gr=[]; const keep=(k,e)=>{try{window.__gr.push(k+': '+String(e&&e.message||e)+' | '+String(e&&e.stack||'').slice(0,1500));}catch(_){}};
+        window.addEventListener('error',ev=>keep('error',ev.error||ev.message));
+        window.addEventListener('unhandledrejection',ev=>keep('promise',ev.reason));
+        const ce=console.error; console.error=function(...a){a.forEach(x=>{if(x instanceof Error)keep('console',x);}); return ce.apply(this,a);};"""
+    )
+    nav = drv.execute_script(
+        "const p=arguments[0]; if(window.next&&window.next.router&&window.next.router.push){window.next.router.push(p);return 'router';}"
+        " const a=document.createElement('a'); a.href=p; document.body.appendChild(a); a.click(); return 'link';",
+        c["stranitsi"]["video"],
+    )
+    time.sleep(15)
+    gr = drv.execute_script("return window.__gr||null") 
+    if gr is None:
+        return None, f"навигация {nav}: страницата се презареди – няма стек"
+    import re as _re
+    gr = [_re.sub(r"(https?:)?//[^/\s]+", "", g) for g in gr]
+    return None, f"навигация {nav}, грешки {len(gr)}: " + " || ".join(gr)[:1800]
+
+
 def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
     """Пуска всички проверки за едно устройство и връща списък с резултати."""
     rez = []
@@ -274,6 +300,7 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
     if not zapishi("видео страница", lambda: zarezhdane(drv, c, c["stranitsi"]["video"])):
         return rez
     if not zapishi("видео тръгва", lambda: pusni(drv, c)):
+        zapishi("диагн. стек на грешката", lambda: stek(drv, c))
         return rez
     zapishi("превъртане 50/95%", lambda: prevartane(drv))
     if sensoren:
