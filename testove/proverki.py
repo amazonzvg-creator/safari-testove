@@ -258,6 +258,20 @@ def dvoen_tap(drv):
 def stek(drv, c):
     """Диагностика: зарежда началото, слага „уши“ за грешки и минава към видеото с клиентска навигация,
     за да хване стека на грешката (без домейни – хранилището е публично)."""
+    # 1) директно зареждане: куката е вградена от обратното прокси преди кода на сайта
+    pre = None
+    try:
+        drv.get(c["baza"] + c["stranitsi"]["video"])
+        chakai(drv, "return document.readyState === 'complete'", 40)
+        time.sleep(6)
+        pre = drv.execute_script("return window.__gr||null")
+    except Exception as e:
+        pre = ["грешка при четене: " + type(e).__name__]
+    import re as _re0
+    if pre:
+        pre = [_re0.sub(r"(https?:)?//[^/\s]+", "", g) for g in pre]
+        return None, f"директно зареждане, грешки {len(pre)}: " + " || ".join(pre)[:2200]
+    # 2) иначе клиентска навигация от началото
     drv.get(c["baza"] + c["stranitsi"].get("nachalo", "/"))
     chakai(drv, "return document.readyState === 'complete'", 40)
     time.sleep(2)

@@ -22,6 +22,12 @@ TEXT = ("text/", "application/javascript", "application/json", "application/x-mp
         "application/vnd.apple.mpegurl", "image/svg+xml", "application/manifest+json")
 
 
+HOOK = """<script>window.__gr=[];(function(){function k(t,e){try{window.__gr.push(t+': '+String(e&&e.message||e)+' | '+String(e&&e.stack||'').slice(0,1500));}catch(_){}}
+window.addEventListener('error',function(ev){k('error',ev.error||ev.message)});
+window.addEventListener('unhandledrejection',function(ev){k('promise',ev.reason)});
+var ce=console.error;console.error=function(){for(var i=0;i<arguments.length;i++){if(arguments[i] instanceof Error)k('console',arguments[i]);}return ce.apply(console,arguments);};})();</script>"""
+
+
 def request(flow: http.HTTPFlow) -> None:
     if HOST and CF_ID and CF_SECRET and flow.request.host.lower() == HOST:
         flow.request.headers["CF-Access-Client-Id"] = CF_ID
@@ -57,6 +63,14 @@ def response(flow: http.HTTPFlow) -> None:
     if "set-cookie" in h:
         h.set_all("set-cookie", [re.sub(r";\s*Domain=[^;]+", "", c) for c in h.get_all("set-cookie")])
     ct = (h.get("Content-Type") or "").lower()
+    # Само за диагностика в теста: кука за грешки ПРЕДИ кода на сайта (иначе Next взима оригиналния console.error).
+    # CSP се маха само в това тестово прокси, за да може вграденият скрипт да тръгне.
+    if ct.startswith("text/html") and flow.response.content:
+        for k in ("Content-Security-Policy", "Content-Security-Policy-Report-Only"):
+            h.pop(k, None)
+        t = flow.response.get_text(strict=False) or ""
+        if "<head>" in t and "__gr=" not in t:
+            flow.response.set_text(t.replace("<head>", "<head>" + HOOK, 1))
     if any(ct.startswith(t) for t in TEXT) and flow.response.content:
         t = flow.response.get_text(strict=False)
         if t and HOST in t:
