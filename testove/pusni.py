@@ -40,6 +40,7 @@ def drayver_ios(udid, ime_ustr):
     o.set_capability("appium:wdaConnectionTimeout", 240000)
     o.set_capability("appium:safariInitialUrl", "about:blank")
     o.set_capability("appium:safariAllowPopups", True)
+    o.set_capability("appium:showSafariConsoleLog", True)  # за диагностика на грешки в страницата
     # На по-бавните macOS машини първото пускане (строеж на WebDriverAgent) понякога къса връзката –
     # до 3 опита; ако Appium е паднал, се пуска наново.
     import subprocess

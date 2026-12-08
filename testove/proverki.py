@@ -105,7 +105,19 @@ def pusni(drv, c, sek=30):
               hevc:v.canPlayType('video/mp4; codecs="hvc1.1.6.L123.B0"'), av1:v.canPlayType('video/mp4; codecs="av01.0.08M.08"')};""",
             c["selektori"]["pusni"],
         )
-        bel += f", диагн. {d}"
+        d2 = drv.execute_script(
+            "return {buttons:document.querySelectorAll('button').length, iframes:document.querySelectorAll('iframe').length,"
+            " player:document.querySelectorAll('[class*=player i],[data-player]').length, text:(document.body.innerText||'').length,"
+            " ready:document.readyState, proto:location.protocol}"
+        )
+        bel += f", диагн. {d}, {d2}"
+        try:  # грешки от конзолата на Safari (само на iPhone през Appium); адресите се махат – хранилището е публично
+            import re as _re
+            logs = [x for x in drv.get_log("safariConsole") if str(x.get("level", "")).upper() in ("SEVERE", "ERROR")]
+            msg = [_re.sub(r"(https?:)?//[^\s'\"]+", "<адрес>", str(x.get("message", "")))[:140] for x in logs[-5:]]
+            bel += f", конзола: {msg or 'няма грешки'}"
+        except Exception as e:
+            bel += f", конзола: недостъпна ({type(e).__name__})"
     return tragna, bel
 
 
