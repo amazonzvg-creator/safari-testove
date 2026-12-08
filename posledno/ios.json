@@ -1,76 +1,83 @@
 {
  "rezhim": "ios",
- "sek": 719,
+ "sek": 475,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 19.6
+   "sek": 21.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
    "ok": true,
    "belezhka": "картинки 8/8, счупени 0, скелети 0",
-   "sek": 6.1
+   "sek": 6.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.0
+   "sek": 5.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.3
+   "sek": 5.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 6.4
+   "sek": 7.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 12.8
+   "sek": 10.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 31.7 с, {'src': 'blob:htt', 'rs': 4, 'err': None, 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
-   "sek": 31.7
+   "belezhka": "старт 31.1 с, {'src': 'blob:htt', 'rs': 4, 'err': None, 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
+   "sek": 31.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:1.4s 95%:1.1s",
-   "sek": 8.7
+   "belezhka": "50%:1.6s 95%:1.3s",
+   "sek": 11.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": false,
-   "belezhka": "дясно +0.0 с, 4 тапа +13.6 с, ляво -0.6 с",
-   "sek": 41.1
+   "belezhka": "дясно -0.0 с, 4 тапа +13.4 с, ляво +0.1 с",
+   "sek": 45.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "плъзгач за звука",
+   "ok": true,
+   "belezhka": "{'smenia': True, 'plazgach': True, 'plazgach_raboti': True, 'buton': True, 'buton_raboti': True}",
+   "sek": 0.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "289x163 @101,539 (екран 402x714), върви",
-   "sek": 7.7
+   "sek": 10.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",

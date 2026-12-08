@@ -1,14 +1,14 @@
 {
- "protsent": 95,
- "ok": 20,
- "proverimi": 21,
+ "protsent": 96,
+ "ok": 22,
+ "proverimi": 23,
  "problemi": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": false,
-   "belezhka": "дясно +0.0 с, 4 тапа +13.6 с, ляво -0.6 с",
-   "sek": 41.1
+   "belezhka": "дясно -0.0 с, 4 тапа +13.4 с, ляво +0.1 с",
+   "sek": 45.3
   }
  ],
  "np": 1
