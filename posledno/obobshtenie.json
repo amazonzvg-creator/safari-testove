@@ -7,8 +7,8 @@
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "старт 40.1 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 2, 'iframes': 0, 'player': 0, 'text': 258, 'ready': 'complete', 'proto': 'http:'}, конзола: недостъпна (AttributeError)",
-   "sek": 40.2
+   "belezhka": "старт 40.8 с, None, диагн. {'btn': 0, 'video': 0, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 2, 'iframes': 0, 'player': 0, 'text': 258, 'ready': 'complete', 'proto': 'http:', 'appErr': False, 'e404': False, 'e500': True, 'access': False}, конзола: ['{\"source\":\"javascript\",\"level\":\"error\",\"text\":\"Blocked a frame with origin \\\\\"<адрес>\" from accessing a frame with origin \\\\\"<адрес>\".  The fr', '{\"source\":\"network\",\"level\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 400 ()\",\"type\":\"log\",\"line\":0,\"co', '{\"source\":\"javascript\",\"level\":\"error\",\"text\":\"TurnstileError: [Cloudflare Turnstile] Error: 110200.\",\"type\":\"log\",\"line\":2,\"column\":17339,\"', '{\"source\":\"console-api\",\"level\":\"error\",\"text\":\"RangeError: length cannot be negative\",\"type\":\"log\",\"line\":31,\"column\":6919,\"url\":\"<адрес>\",', '{\"source\":\"console-api\",\"level\":\"error\",\"text\":\"страница:\",\"type\":\"log\",\"line\":1,\"column\":261,\"url\":\"<адрес>\",\"repeatCount\":1,\"timestamp\":17']",
+   "sek": 40.9
   }
  ],
  "np": 0

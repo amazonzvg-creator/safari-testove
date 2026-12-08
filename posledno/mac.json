@@ -1,13 +1,13 @@
 {
  "rezhim": "mac",
- "sek": 106,
+ "sek": 73,
  "rezultati": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 13.5
+   "sek": 7.1
   },
   {
    "ustroystvo": "Safari Mac",
@@ -21,42 +21,42 @@
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.1
+   "sek": 3.5
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.3
+   "sek": 2.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.0
+   "sek": 5.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 9.0
+   "sek": 7.7
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 7.6 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}",
-   "sek": 7.6
+   "belezhka": "старт 6.0 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}",
+   "sek": 6.0
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:3.0s 95%:2.2s",
-   "sek": 8.2
+   "belezhka": "50%:2.0s 95%:1.7s",
+   "sek": 6.7
   },
   {
    "ustroystvo": "Safari Mac",
@@ -70,14 +70,14 @@
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
-   "sek": 6.6
+   "sek": 6.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "картина в картина",
    "ok": true,
    "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.3
+   "sek": 0.4
   }
  ]
 }
