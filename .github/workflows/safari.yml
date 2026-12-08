@@ -125,7 +125,14 @@ jobs:
           REC=""
           if [ "${BEZ_SNIMKI:-0}" != "1" ]; then xcrun simctl io "$UDID" recordVideo --codec=h264 izhod/iphone.mp4 & REC=$!; fi
           # iOS симулаторът не ползва системното прокси → обратно прокси на 127.0.0.1:8899 със заглавките на Access
+          # Ако сайтът е отворен без Cloudflare Access → iPhone директно към него, без никакво прокси (най-вярно).
+          DIREKTNO=0
           if [ "${PROXY:-0}" = "1" ]; then
+            fin=$(curl -s -o /dev/null -L --max-redirs 5 -w '%{http_code} %{url_effective}' --noproxy '*' "$TEST_URL/")
+            case "$fin" in 200\ *cloudflareaccess*) ;; 200\ *) DIREKTNO=1 ;; esac
+            echo "::notice::Сайтът без Access: $( [ $DIREKTNO = 1 ] && echo 'отворен – iPhone директно' || echo 'затворен – обратно прокси (само заглавки)')"
+          fi
+          if [ "${PROXY:-0}" = "1" ] && [ "$DIREKTNO" = "0" ]; then
             export ACCESS_HOST=$(python -c "import os,urllib.parse;print(urllib.parse.urlparse(os.environ['TEST_URL']).hostname)")
             export LOCAL_BASE=http://127.0.0.1:8899
             nohup mitmdump -q -s testove/reverse_addon.py --mode "reverse:$TEST_URL" --listen-host 127.0.0.1 --listen-port 8899 >/tmp/mitm-rev.log 2>&1 &
