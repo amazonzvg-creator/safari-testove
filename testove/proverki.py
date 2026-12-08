@@ -214,6 +214,9 @@ def pip(drv, c):
         "const v=document.querySelector('video');return {std:!!document.pictureInPictureEnabled, webkit:!!(v&&v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture'))}"
     )
     if not btn:
+        if not (podkrepa.get("std") or podkrepa.get("webkit")):
+            # браузърът (напр. iOS симулаторът) не поддържа – правилно е бутонът да липсва
+            return None, f"браузърът не поддържа картина в картина – бутонът правилно липсва ({podkrepa})"
         return False, f"няма бутон картина в картина (браузърът поддържа: {podkrepa})"
     try:
         btn[0].click()
@@ -241,7 +244,8 @@ def _tap(drv, el, fx, n):
 def dvoen_tap(drv):
     """Двоен тап ±15 с (само сензорни устройства)."""
     v = drv.find_element(By.CSS_SELECTOR, "video")
-    drv.execute_script("const v=document.querySelector('video'); v.currentTime=v.duration*0.4;")
+    # пауза: така currentTime се мени само от превъртането (бавните симулатори иначе добавят секунди от пускането)
+    drv.execute_script("const v=document.querySelector('video'); v.pause(); v.currentTime=v.duration*0.4;")
     time.sleep(2)
     t = lambda: drv.execute_script("return document.querySelector('video').currentTime")
     rez = {}
@@ -251,7 +255,7 @@ def dvoen_tap(drv):
         a = t(); _tap(drv, v, 0.15, 2); time.sleep(1); rez["lyavo"] = round(t() - a, 1)
     except Exception as e:
         return None, f"докосванията не се изпълниха в този драйвер: {str(e)[:80]}"
-    ok = 12 <= rez["desno"] <= 19 and rez["desno_4"] >= 35 and -19 <= rez["lyavo"] <= -10
+    ok = 12 <= rez["desno"] <= 19 and rez["desno_4"] >= 30 and -19 <= rez["lyavo"] <= -12
     return ok, f"дясно {rez['desno']:+} с, 4 тапа {rez['desno_4']:+} с, ляво {rez['lyavo']:+} с"
 
 
