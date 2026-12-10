@@ -197,6 +197,9 @@ def pregled(drv, c):
 
 
 def mini_pleyar(drv):
+    # Независимо от предната проверка: видеото трябва да върви преди скрола (мини-плейърът излиза само докато върви).
+    drv.execute_script("window.scrollTo(0,0); const v=document.querySelector('video'); if(v && v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }")
+    chakai(drv, "const v=document.querySelector('video'); return !!v && !v.paused && v.currentTime > 0;", 15)
     for _ in range(6):
         drv.execute_script("window.scrollBy(0, 300)")
         time.sleep(0.3)
