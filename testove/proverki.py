@@ -452,6 +452,15 @@ def hidratatsiya(drv, c, sensoren):
     return len(lose) == 0, ("няма React #418 на " + ", ".join(c.get("hidratatsiya", []) or ["6 страници"])) if not lose else ("React #418/хидратация на: " + ", ".join(sorted(set(lose))))
 
 
+def dvigatel(drv, sensoren):
+    """Кой плейър върви (window.__mrDiag.engine). На iPhone/iPad се очаква вграденият HLS на Safari (native),
+    освен ако устройството гладко декодира AV1; на Mac – само се отчита."""
+    d = drv.execute_script("const m=window.__mrDiag||{}; return {e:m.engine||null, f:!!m.fallback};")
+    if not sensoren:
+        return None, f"Mac: двигател {d['e']} (само отчет)"
+    return d["e"] == "native", f"двигател {d['e']}, превключен {d['f']}"
+
+
 def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
     """Пуска всички проверки за едно устройство и връща списък с резултати."""
     rez = []
@@ -490,6 +499,7 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
     if not zapishi("видео тръгва", lambda: pusni(drv, c)):
         zapishi("диагн. стек на грешката", lambda: stek(drv, c))
         return rez
+    zapishi("плейър на iPhone = вграден HLS", lambda: dvigatel(drv, sensoren))
     zapishi("превъртане 50/95%", lambda: prevartane(drv))
     if sensoren:
         zapishi("двоен тап ±15 с", lambda: dvoen_tap(drv))
