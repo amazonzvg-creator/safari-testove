@@ -1,22 +1,7 @@
 {
- "protsent": 93,
- "ok": 28,
- "proverimi": 30,
- "problemi": [
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "„Провери пощата си“ (1780)",
-   "ok": false,
-   "belezhka": "няма „Провери пощата си“; съобщение: няма",
-   "sek": 43.4
-  },
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "видео тръгва",
-   "ok": false,
-   "belezhka": "старт 40.5 с, {'src': 'https://', 'rs': 1, 'err': 3, 'h': 0}, диагн. {'btn': 1, 'video': 1, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 6, 'iframes': 0, 'player': 1, 'text': 1466, 'ready': 'complete', 'proto': 'https:', 'appErr': False, 'e404': False, 'e500': True, 'access': False}, mrDiag={\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}, конзола: ['Fetch API cannot load /report?_rsc=_H_fFy2_Q06N8BA7 due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /search?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /forgot?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /register?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /about?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431']",
-   "sek": 40.5
-  }
- ],
- "np": 3
+ "protsent": 100,
+ "ok": 17,
+ "proverimi": 17,
+ "problemi": [],
+ "np": 2
 }
