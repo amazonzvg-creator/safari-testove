@@ -1,13 +1,13 @@
 {
  "rezhim": "mac",
- "sek": 94,
+ "sek": 137,
  "rezultati": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 9.7
+   "sek": 14.5
   },
   {
    "ustroystvo": "Safari Mac",
@@ -21,49 +21,49 @@
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.0
+   "sek": 5.1
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.7
+   "sek": 3.4
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.6
+   "sek": 5.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.5
+   "sek": 3.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "рийл 9:16 и бутоните в кадъра",
    "ok": true,
    "belezhka": "445x791 (=0.5625), кадър 57..848 под хедъра до 57, екран 1440x848, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 2.6
+   "sek": 2.7
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "MarbiTon без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 1.0
+   "sek": 1.1
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 7.7
+   "sek": 7.4
   },
   {
    "ustroystvo": "Safari Mac",
@@ -77,7 +77,7 @@
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.6
+   "sek": 5.1
   },
   {
    "ustroystvo": "Safari Mac",
@@ -89,51 +89,16 @@
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео тръгва",
-   "ok": true,
-   "belezhka": "старт 4.2 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
-   "sek": 4.2
+   "ok": false,
+   "belezhka": "старт 40.3 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, диагн. {'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'av1': '', 'btn': 1, 'video': 1, 'hevc': 'probably'}, {'player': 1, 'buttons': 7, 'appErr': False, 'e404': False, 'proto': 'https:', 'access': False, 'iframes': 0, 'text': 1475, 'e500': False, 'ready': 'complete'}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}, конзола: недостъпна (WebDriverException)",
+   "sek": 40.3
   },
   {
    "ustroystvo": "Safari Mac",
-   "proverka": "плейър на iPhone = вграден HLS",
+   "proverka": "диагн. стек на грешката",
    "ok": null,
-   "belezhka": "Mac: двигател hlsjs (само отчет)",
-   "sek": 0.0
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "превъртане 50/95%",
-   "ok": true,
-   "belezhka": "50%:1.8s 95%:4.9s",
-   "sek": 9.7
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "преглед на кадъра",
-   "ok": true,
-   "belezhka": "3 елемент(а) с кадър над лентата",
-   "sek": 3.9
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "плъзгач за звука",
-   "ok": true,
-   "belezhka": "{'buton': True, 'buton_raboti': True, 'plazgach': True, 'plazgach_raboti': True, 'smenia': True}",
-   "sek": 0.0
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "мини-плейър при скрол",
-   "ok": true,
-   "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
-   "sek": 5.8
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "картина в картина",
-   "ok": true,
-   "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.5
+   "belezhka": "навигация router, след това {'path': '/video/58572665-f533-4f27-a0eb', 'video': 1, 'e500': False}, грешки 0: ",
+   "sek": 24.5
   }
  ]
 }

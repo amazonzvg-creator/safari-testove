@@ -1,7 +1,29 @@
 {
- "protsent": 100,
- "ok": 17,
- "proverimi": 17,
- "problemi": [],
- "np": 2
+ "protsent": 90,
+ "ok": 26,
+ "proverimi": 29,
+ "problemi": [
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "превъртане 50/95%",
+   "ok": false,
+   "belezhka": "грешка: Alert Text: None",
+   "sek": 4.2
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "мини-плейър при скрол",
+   "ok": false,
+   "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
+   "sek": 21.6
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "видео тръгва",
+   "ok": false,
+   "belezhka": "старт 40.3 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, диагн. {'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'av1': '', 'btn': 1, 'video': 1, 'hevc': 'probably'}, {'player': 1, 'buttons': 7, 'appErr': False, 'e404': False, 'proto': 'https:', 'access': False, 'iframes': 0, 'text': 1475, 'e500': False, 'ready': 'complete'}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}, конзола: недостъпна (WebDriverException)",
+   "sek": 40.3
+  }
+ ],
+ "np": 4
 }
