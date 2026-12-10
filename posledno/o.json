@@ -8,14 +8,14 @@
    "proverka": "превъртане 50/95%",
    "ok": false,
    "belezhka": "грешка: Alert Text: None",
-   "sek": 6.4
+   "sek": 5.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
    "ok": false,
    "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
-   "sek": 7.3
+   "sek": 22.9
   }
  ],
  "np": 3

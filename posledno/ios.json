@@ -1,48 +1,48 @@
 {
  "rezhim": "ios",
- "sek": 905,
+ "sek": 698,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 26.7
+   "sek": 19.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
    "ok": true,
    "belezhka": "картинки 8/8, счупени 0, скелети 0",
-   "sek": 6.1
+   "sek": 6.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.9
+   "sek": 6.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.1
+   "sek": 4.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 11.2
+   "sek": 5.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 17.1
+   "sek": 8.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
@@ -56,28 +56,28 @@
    "proverka": "MarbiTon без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 1.1
+   "sek": 1.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 32.4
+   "sek": 19.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "React #418 на публичните страници",
    "ok": true,
    "belezhka": "няма React #418 на /, /privacy, /terms, /contact, /register, /login",
-   "sek": 43.1
+   "sek": 65.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 16.8
+   "sek": 17.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
@@ -90,43 +90,43 @@
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 31.0 с, {'src': 'blob:htt', 'rs': 4, 'err': None, 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
-   "sek": 31.2
+   "belezhka": "старт 31.4 с, {'src': 'blob:htt', 'rs': 4, 'err': None, 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}",
+   "sek": 31.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "превъртане 50/95%",
    "ok": false,
    "belezhka": "грешка: Alert Text: None",
-   "sek": 6.4
+   "sek": 5.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": null,
    "belezhka": "докосванията не се изпълниха в този драйвер: Message: The calibration overlay has not observed this tap yet\nStacktrace:\nUnkno",
-   "sek": 97.9
+   "sek": 65.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "плъзгач за звука",
    "ok": true,
    "belezhka": "{'smenia': True, 'plazgach': True, 'plazgach_raboti': True, 'buton': True, 'buton_raboti': True}",
-   "sek": 0.5
+   "sek": 0.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
    "ok": false,
    "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
-   "sek": 7.3
+   "sek": 22.9
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картина в картина",
    "ok": null,
    "belezhka": "браузърът не поддържа картина в картина – бутонът правилно липсва ({'std': False, 'webkit': False})",
-   "sek": 0.1
+   "sek": 0.2
   }
  ]
 }
