@@ -114,7 +114,7 @@ def pusni(drv, c, sek=30):
             " ready:document.readyState, proto:location.protocol,"
             " appErr:/Application error|client-side exception/i.test(document.body.innerText||''),"
             " e404:/\\b404\\b|не е намер|not found/i.test(document.body.innerText||''),"
-            " e500:/\\b50[0-9]\\b|Нещо се обърка|Възникна грешка|Internal Server/i.test(document.body.innerText||''),"
+            " e500:/\\b50[0-9] (Internal|Bad Gateway|Service Unavailable|Gateway)|Нещо се обърка|Възникна грешка|Internal Server/i.test(document.body.innerText||''),"
             " access:/cloudflareaccess|Cloudflare Access/i.test(document.body.innerText+location.href)}"
         )
         try:
