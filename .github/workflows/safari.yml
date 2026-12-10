@@ -128,7 +128,7 @@ jobs:
           # Ако сайтът е отворен без Cloudflare Access → iPhone директно към него, без никакво прокси (най-вярно).
           DIREKTNO=0
           if [ "${PROXY:-0}" = "1" ]; then
-            fin=$(curl -s -o /dev/null -L --max-redirs 5 -w '%{http_code} %{url_effective}' --noproxy '*' "$TEST_URL/")
+            fin=$(curl -s --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null -L --max-redirs 5 -w '%{http_code} %{url_effective}' --noproxy '*' "$TEST_URL/" || echo "000 грешка")
             case "$fin" in 200\ *cloudflareaccess*) ;; 200\ *) DIREKTNO=1 ;; esac
             echo "::notice::Сайтът без Access: $( [ $DIREKTNO = 1 ] && echo 'отворен – iPhone директно' || echo 'затворен – обратно прокси (само заглавки)')"
           fi
@@ -137,7 +137,7 @@ jobs:
             export LOCAL_BASE=http://127.0.0.1:8899
             nohup mitmdump -q -s testove/reverse_addon.py --mode "reverse:$TEST_URL" --listen-host 127.0.0.1 --listen-port 8899 >/tmp/mitm-rev.log 2>&1 &
             for i in $(seq 1 30); do curl -s -o /dev/null --noproxy '*' http://127.0.0.1:8899/ && break; sleep 1; done
-            code=$(curl -s -o /dev/null -w '%{http_code}' --noproxy '*' http://127.0.0.1:8899/api/health)
+            code=$(curl -s --retry 3 --retry-all-errors -o /dev/null -w '%{http_code}' --noproxy '*' http://127.0.0.1:8899/api/health || echo "000")
             echo "::notice::Обратно прокси за iPhone: /api/health HTTP $code"
             export TEST_URL=$LOCAL_BASE
           fi
