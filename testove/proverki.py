@@ -329,6 +329,126 @@ def stek(drv, c):
     return None, f"навигация {nav}, след това {sast}, грешки {len(gr)}: " + " || ".join(gr)[:1800]
 
 
+# ───────── Нови проверки (proverka2, 10.12.2026): рийл 9:16, емоджи → SVG (вкл. ▶), „Провери пощата си“ (1780), React #418 ─────────
+
+EMOJI_JS = r"""
+const re=/\p{Extended_Pictographic}/u; const out=[];
+const sel='button, nav a, header a, header button, label, h1, h2, h3, [role=status], [role=alert], .btn-gold, .btn-ghost, [data-mr-clip-actions] *, [data-mr-full-video]';
+for (const el of document.querySelectorAll(sel)) {
+  const q=el.getBoundingClientRect(); if (q.width===0||q.height===0) continue;
+  if (el.closest('a[href^="/video/"] h3, a[href^="/r/"] p, .whitespace-pre-wrap, [role=dialog][aria-label="Емоджи"]')) continue;
+  let t=''; for (const n of el.childNodes) if (n.nodeType===3) t+=n.textContent;   // само собствен текст – без заглавия от потребители
+  const m=t.match(/\p{Extended_Pictographic}\uFE0F?/gu);
+  if (m) out.push(el.tagName.toLowerCase()+': U+'+m.map(x=>x.codePointAt(0).toString(16).toUpperCase()).join(',U+'));
+}
+return [...new Set(out)].slice(0,8);
+"""
+
+
+def emoji_interfeys(drv):
+    """В интерфейса няма емоджи (включително ▶ U+25B6 – на iPhone излиза като цветно емоджи). Без текст от сайта в бележката."""
+    time.sleep(1)
+    r = drv.execute_script(EMOJI_JS)
+    return len(r) == 0, ("няма" if not r else " | ".join(r))
+
+
+def riyl_9x16(drv, c):
+    """MarbiTon: първият рийл/клип е 9:16, целият кадър е под хедъра, бутоните са в кадъра (SVG), звукът се сменя."""
+    drv.get(c["baza"] + c["stranitsi"].get("marbiton", "/marbiton"))
+    chakai(drv, "return document.readyState === 'complete'", 40)
+    if not chakai(drv, "return !!document.querySelector('[data-mr-clip-box]')", 20):
+        return False, "няма клип/рийл в MarbiTon ([data-mr-clip-box])"
+    time.sleep(1.5)
+    r = drv.execute_script(
+        """const b=document.querySelector('[data-mr-clip-box]').getBoundingClientRect();
+        const h=document.querySelector('header'); const hb=h?h.getBoundingClientRect().bottom:0;
+        const vatre=(el)=>{if(!el)return null;const q=el.getBoundingClientRect();return q.left>=b.left-1&&q.right<=b.right+1&&q.top>=b.top-1&&q.bottom<=b.bottom+1;};
+        const a=document.querySelector('[data-mr-clip-actions]'); const bt=a?[...a.querySelectorAll('button, a')]:[];
+        const z=document.querySelector('[data-mr-clip-box] button[aria-label*="звука"]');
+        return {w:Math.round(b.width),h:Math.round(b.height),r:+(b.width/b.height).toFixed(4),top:Math.round(b.top),bot:Math.round(b.bottom),
+          hb:Math.round(hb),ih:innerHeight,iw:innerWidth,n:bt.length,nv:bt.filter(x=>vatre(x)).length,zv:vatre(z),svg:a?a.querySelectorAll('svg').length:0,
+          hs:document.documentElement.scrollWidth>innerWidth+1};"""
+    )
+    ok_r = abs(r["r"] - 9 / 16) < 0.012
+    ok_v = r["top"] >= r["hb"] - 2 and r["bot"] <= r["ih"] + 1 and not r["hs"]
+    ok_b = r["n"] > 0 and r["nv"] == r["n"] and r["zv"] is True and r["svg"] >= r["n"]
+    zv = drv.execute_script(
+        "const z=document.querySelector('[data-mr-clip-box] button[aria-label*=\"звука\"]'); if(!z) return null;"
+        " const a=z.getAttribute('aria-label'); z.click(); return a;"
+    )
+    time.sleep(0.6)
+    zv2 = drv.execute_script("const z=document.querySelector('[data-mr-clip-box] button[aria-label*=\"звука\"]'); return z?z.getAttribute('aria-label'):null;")
+    ok_z = zv is not None and zv2 is not None and zv != zv2
+    bel = (f"{r['w']}x{r['h']} (={r['r']}), кадър {r['top']}..{r['bot']} под хедъра до {r['hb']}, екран {r['iw']}x{r['ih']}, "
+           f"бутони в кадъра {r['nv']}/{r['n']}, SVG {r['svg']}, звук в кадъра {r['zv']}, звукът се сменя {ok_z}")
+    return ok_r and ok_v and ok_b and ok_z, bel
+
+
+def proveri_poshtata(drv, c):
+    """1780: регистрация с измислен адрес @example.com → „Провери пощата си“ (адресът скрит, „Прати пак“ заключен,
+    „Смени имейла“ връща формата). Адресът е постоянен: първото пускане създава непотвърден профил, следващите минават по
+    пътя „имейлът вече съществува“ – отговорът трябва да е СЪЩИЯТ (одит т.3). Без истински данни; паролата е случайна, не се печата."""
+    import secrets as _s
+    imeyl = c.get("test_imeyl", "safari-testove@example.com")
+    drv.get(c["baza"] + c["stranitsi"].get("registratsiya", "/register"))
+    chakai(drv, "return document.readyState === 'complete'", 40)
+    if not chakai(drv, "return !!document.querySelector('input[name=email]')", 20):
+        return False, "няма форма за регистрация"
+    time.sleep(3)  # Turnstile (на тестовия сайт е меко)
+    pw = "St-" + _s.token_urlsafe(14) + "!9"
+    drv.execute_script(
+        """const [ime,em,pw]=arguments; const f=document.querySelector('input[name=email]').form;
+        const set=(n,v)=>{const i=f.querySelector('input[name='+n+']'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,v); i.dispatchEvent(new Event('input',{bubbles:true}));};
+        set('displayName',ime); set('email',em); set('password',pw); set('password2',pw);
+        for (const n of ['age','terms']) { const i=f.querySelector('input[name='+n+']'); if(!i.checked) i.click(); }
+        f.querySelector('button.btn-gold').click();""",
+        "Safari Тест", imeyl, pw,
+    )
+    if not chakai(drv, "return /Провери пощата си/.test(document.body.innerText||'')", 30):
+        err = drv.execute_script("return [...document.querySelectorAll('[role=alert], .text-danger')].map(e=>e.textContent.trim()).filter(Boolean).join(' / ').slice(0,140)")
+        return False, f"няма „Провери пощата си“; съобщение: {err or 'няма'}"
+    d = drv.execute_script(
+        r"""const em=arguments[0]; const box=[...document.querySelectorAll('[role=status]')].find(e=>/Провери пощата си/.test(e.textContent));
+        if(!box) return null; const t=box.innerText; const bs=[...box.querySelectorAll('button')];
+        const pak=bs.find(b=>/Прати пак/.test(b.textContent)); const q=box.getBoundingClientRect();
+        return {skrit:!t.includes(em)&&/•+@example\.com/.test(t), pak:pak?pak.disabled:null, pakT:pak?/0:\d\d/.test(pak.textContent):false,
+          smeni:!!bs.find(b=>/Смени имейла/.test(b.textContent)), vhod:!!box.querySelector('a[href="/login"]'), svg:box.querySelectorAll('svg').length,
+          pobira:q.left>=0&&q.right<=innerWidth+1, emoji:/\p{Extended_Pictographic}/u.test(t)};""",
+        imeyl,
+    )
+    if not d:
+        return False, "текстът го има, но няма блок role=status"
+    drv.execute_script("const b=[...document.querySelectorAll('button')].find(b=>/Смени имейла/.test(b.textContent)); if(b) b.click();")
+    time.sleep(1)
+    vrashta = drv.execute_script("const i=document.querySelector('input[name=email]'); return !!i && i.value===arguments[0];", imeyl)
+    ok = d["skrit"] and d["pak"] is True and d["pakT"] and d["smeni"] and d["vhod"] and d["svg"] > 0 and d["pobira"] and not d["emoji"] and vrashta
+    return ok, (f"адрес скрит {d['skrit']}, „Прати пак (0:..)“ заключен {d['pak'] and d['pakT']}, „Смени имейла“ {d['smeni']} → формата с имейла {vrashta}, "
+                f"„Към вход“ {d['vhod']}, SVG иконка {d['svg'] > 0}, побира се {d['pobira']}, емоджи {d['emoji']}")
+
+
+def hidratatsiya(drv, c, sensoren):
+    """React #418 (несъответствие при хидратация) на публичните страници. Конзолата на Safari се чете само на iPhone
+    (Appium); safaridriver на Mac не дава конзолата → н/п."""
+    if not sensoren:
+        return None, "Mac: safaridriver не дава конзолата – проверява се на iPhone"
+    import re as _re
+    try:
+        drv.execute("getLog", {"type": "safariConsole"})  # изчиства натрупаното
+    except Exception as e:
+        return None, f"конзолата е недостъпна ({type(e).__name__})"
+    lose = []
+    for pat in c.get("hidratatsiya", ["/", "/privacy", "/terms", "/contact", "/register", "/login"]):
+        drv.get(c["baza"] + pat)
+        chakai(drv, "return document.readyState === 'complete'", 40)
+        time.sleep(3)
+        for x in drv.execute("getLog", {"type": "safariConsole"})["value"]:
+            m = str(x.get("message", ""))
+            if _re.search(r"#418|#423|#425|Hydration|hydrat", m, _re.I):
+                lose.append(pat)
+                break
+    return len(lose) == 0, ("няма React #418 на " + ", ".join(c.get("hidratatsiya", []) or ["6 страници"])) if not lose else ("React #418/хидратация на: " + ", ".join(sorted(set(lose))))
+
+
 def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
     """Пуска всички проверки за едно устройство и връща списък с резултати."""
     rez = []
@@ -354,8 +474,16 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
         if ime == c.get("kartinki_na", "nachalo"):
             zapishi("картинки и скелети", lambda: kartinki(drv, c))
 
+    # нови проверки (proverka2) – преди видеото, защото при паднало видео функцията спира
+    if c["stranitsi"].get("marbiton"):
+        zapishi("рийл 9:16 и бутоните в кадъра", lambda: riyl_9x16(drv, c))
+        zapishi("MarbiTon без емоджи (вкл. ▶)", lambda: emoji_interfeys(drv))
+    zapishi("„Провери пощата си“ (1780)", lambda: proveri_poshtata(drv, c))
+    zapishi("React #418 на публичните страници", lambda: hidratatsiya(drv, c, sensoren))
+
     if not zapishi("видео страница", lambda: zarezhdane(drv, c, c["stranitsi"]["video"])):
         return rez
+    zapishi("видео без емоджи (вкл. ▶)", lambda: emoji_interfeys(drv))
     if not zapishi("видео тръгва", lambda: pusni(drv, c)):
         zapishi("диагн. стек на грешката", lambda: stek(drv, c))
         return rez

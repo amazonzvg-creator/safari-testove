@@ -6,7 +6,8 @@
     "tarsachka": "/search?q=%D1%81%D0%B2%D0%B0%D1%82%D0%B1%D0%B0",
     "vhod": "/login",
     "registratsiya": "/register",
-    "video": "/video/58572665-f533-4f27-a0eb-74eca79cd3a7/firmeno-parti-walltopia-2025"
+    "video": "/video/58572665-f533-4f27-a0eb-74eca79cd3a7/firmeno-parti-walltopia-2025",
+    "marbiton": "/marbiton"
   },
   "kartinki_na": "nachalo",
   "selektori": {
@@ -14,5 +15,14 @@
     "lenta": "input[aria-label*='Превъртане']",
     "pip": "button[aria-label*='картина' i], button[aria-label*='Картина']",
     "skelet": "[class*='skeleton' i], [class*='animate-pulse']"
-  }
+  },
+  "test_imeyl": "safari-testove@example.com",
+  "hidratatsiya": [
+    "/",
+    "/privacy",
+    "/terms",
+    "/contact",
+    "/register",
+    "/login"
+  ]
 }
