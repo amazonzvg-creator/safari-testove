@@ -1,15 +1,7 @@
 {
- "protsent": 94,
- "ok": 16,
- "proverimi": 17,
- "problemi": [
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "превъртане 50/95%",
-   "ok": false,
-   "belezhka": "50%:918/1030 ms 95%:СТОИ",
-   "sek": 6.0
-  }
- ],
- "np": 2
+ "protsent": 100,
+ "ok": 34,
+ "proverimi": 34,
+ "problemi": [],
+ "np": 4
 }
