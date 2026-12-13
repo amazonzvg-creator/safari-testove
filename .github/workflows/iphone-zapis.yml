@@ -59,10 +59,10 @@ jobs:
           nohup appium --log-level warn >/tmp/appium.log 2>&1 &
           for i in $(seq 1 60); do curl -s http://127.0.0.1:4723/status >/dev/null && break; sleep 1; done
           mkdir -p izhod
-          python testove/kadri.py "$UDID" start & KADRI=$!
+          python testove/kadri.py "$UDID" start
           sleep 2
           python testove/rachna_iphone.py --udid "$UDID" --ime "$IME" || echo "::warning::rachna_iphone.py върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
-          python testove/kadri.py "$UDID" stop; wait $KADRI || true
+          python testove/kadri.py "$UDID" stop
           ls -la izhod
       - name: Криптиране и качване в клон zapisi (без нищо некриптирано от сайта)
         if: always()

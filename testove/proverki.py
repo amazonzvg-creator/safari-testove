@@ -156,7 +156,10 @@ def prevartane(drv):
         c, t1 = drv.execute_script("const v=document.querySelector('video'); return [v.currentTime, performance.now()];")
         time.sleep(1.5)
         c2 = drv.execute_script("return document.querySelector('video').currentTime")
-        out.append(f"{round(f*100)}%:" + (f"{(t1 - t0) / 1000:.1f}s" if ok and c2 > c else "СТОИ"))
+        # bild2 3108: страницата сама мери превъртането (__mrDiag.seeks: seekedMs, playingMs) – по-точно от Appium
+        sk = drv.execute_script("const s=(window.__mrDiag||{}).seeks; return (s&&s.length)?s[s.length-1]:null;")
+        vreme = (f"{sk.get('seekedMs')}/{sk.get('playingMs')} ms" if isinstance(sk, dict) and sk.get("seekedMs") is not None else f"{(t1 - t0) / 1000:.1f}s")
+        out.append(f"{round(f*100)}%:" + (vreme if ok and c2 > c else "СТОИ"))
     return all("СТОИ" not in x for x in out), " ".join(out)
 
 

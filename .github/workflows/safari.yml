@@ -82,8 +82,14 @@ jobs:
           echo "PROXY=1" >> "$GITHUB_ENV"
           echo "BEZ_SNIMKI=1" >> "$GITHUB_ENV"
           # проверка без печат на тайни: само код на отговор през проксито
-          code=$(curl -s -o /dev/null -w '%{http_code}' --proxy http://127.0.0.1:8888 --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem "$TEST_URL/")
+          # сайтът може да е в рестарт (качване) – чакаме до 2 мин да отговори 200, вместо да тестваме спрял сайт
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --proxy http://127.0.0.1:8888 --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem "$TEST_URL/" || echo "000")
+            [ "$code" = "200" ] && break
+            echo "Сайтът още не отговаря (HTTP $code) – чакам 10 с ($i/12)"; sleep 10
+          done
           echo "Тестовият сайт през проксито: HTTP $code"
+          [ "$code" = "200" ] || { echo "::error::Тестовият сайт не отговаря 200 и след 2 мин (HTTP $code) – тестът спира, за да не дава фалшиви грешки"; exit 1; }
 
       - name: Safari за Mac
         if: matrix.rezhim_ustr == 'mac'
@@ -128,8 +134,14 @@ jobs:
           # Ако сайтът е отворен без Cloudflare Access → iPhone директно към него, без никакво прокси (най-вярно).
           DIREKTNO=0
           if [ "${PROXY:-0}" = "1" ]; then
-            fin=$(curl -s --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null -L --max-redirs 5 -w '%{http_code} %{url_effective}' --noproxy '*' "$TEST_URL/" || echo "000 грешка")
-            case "$fin" in 200\ *cloudflareaccess*) ;; 200\ *) DIREKTNO=1 ;; esac
+            # до 2 мин: само отговор 200 решава (директно или през Access); временна недостъпност НЕ праща iPhone през проксито
+            REShENO=0
+            for i in $(seq 1 12); do
+              fin=$(curl -s -o /dev/null -L --max-redirs 5 -w '%{http_code} %{url_effective}' --noproxy '*' "$TEST_URL/" || echo "000 грешка")
+              case "$fin" in 200\ *cloudflareaccess*) REShENO=1; break ;; 200\ *) DIREKTNO=1; REShENO=1; break ;; esac
+              echo "Сайтът още не отговаря (${fin%% *}) – чакам 10 с ($i/12)"; sleep 10
+            done
+            [ "$REShENO" = "1" ] || { echo "::error::Тестовият сайт не отговаря 200 и след 2 мин – iPhone тестът спира, за да не дава фалшиви грешки"; exit 1; }
             echo "::notice::Сайтът без Access: $( [ $DIREKTNO = 1 ] && echo 'отворен – iPhone директно' || echo 'затворен – обратно прокси (само заглавки)')"
           fi
           if [ "${PROXY:-0}" = "1" ] && [ "$DIREKTNO" = "0" ]; then

@@ -19,6 +19,7 @@ import proverki  # noqa: E402
 from pusni import drayver_ios  # noqa: E402
 
 KOREN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+KADRI = "/tmp/kadri"
 V = "const v=document.querySelector('video');"
 RECT = "const e=document.querySelector(arguments[0]); if(!e) return null; const q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height];"
 
@@ -79,6 +80,15 @@ class Ekran:
         self.kal = (sx, nat["x"] - css[0] * sx, sy, nat["y"] - css[1] * sy)
         return True
 
+    def snimka(self, etiket):
+        """Снимка на целия екран на симулатора през XCUITest (simctl screenshot спира да работи, щом WDA тръгне)."""
+        try:
+            os.makedirs(KADRI, exist_ok=True)
+            with open(os.path.join(KADRI, f"{int(time.time() * 1000)}-{etiket}.png"), "wb") as f:
+                f.write(self.drv.get_screenshot_as_png())
+        except Exception:
+            pass
+
     def tochka(self, x, y):
         sx, ox, sy, oy = self.kal
         return {"x": round(x * sx + ox), "y": round(y * sy + oy)}
@@ -96,8 +106,12 @@ def main():
     rez = []
     t_start = time.time()
 
+    drv, _ = drayver_ios(a.udid, a.ime)
+    e = Ekran(drv)
+
     def zap(ime, fn):
         t0 = time.time()
+        e.snimka(f"t{len(rez) + 1}-predi")
         try:
             ok, bel = fn()
         except Exception as ex:
@@ -105,10 +119,9 @@ def main():
         rez.append({"ustroystvo": a.ime, "proverka": "ръчно: " + ime, "ok": ok, "belezhka": bel, "sek": round(time.time() - t0, 1),
                     "ot": round(t0, 2), "do": round(time.time(), 2)})  # времената – за намиране на мястото в кадрите
         print(f"[{a.ime}] ръчно: {ime}: {'OK' if ok else ('н/п' if ok is None else 'ПРОБЛЕМ')} – {bel}", flush=True)
+        e.snimka(f"t{len(rez)}-sled")
         time.sleep(1.5)  # пауза, за да се вижда на кадрите
 
-    drv, _ = drayver_ios(a.udid, a.ime)
-    e = Ekran(drv)
 
     def zaredi_video():
         drv.get(c["baza"] + c["stranitsi"]["video"])
@@ -126,6 +139,8 @@ def main():
             if not r:
                 return False, "няма видим native бутон с етикет „Пусни“"
             t0 = time.time()
+            time.sleep(3)
+            e.snimka("pusk-3s")
             ok = proverki.chakai(drv, V + "return !!v && v.currentTime>0.3 && !v.paused", 30)
             st = drv.execute_script(V + "return {m:v.muted, h:v.videoHeight, e:(window.__mrDiag||{}).engine||null}")
             sledi = ("върви след %.1f с" % (time.time() - t0)) if ok else "НЕ тръгна за 30 с"
@@ -144,6 +159,7 @@ def main():
                 sek = time.time() - t0
                 c0 = drv.execute_script(V + "return v.currentTime")
                 time.sleep(2)
+                e.snimka(f"prev-{round(f * 100)}")
                 c1 = drv.execute_script(V + "return v.currentTime")
                 out.append(f"{round(f * 100)}%:" + (f"{sek:.1f}s" if ok and c1 > c0 else "СТОИ"))
             pusni_pak(drv)
@@ -164,12 +180,19 @@ def main():
                 q = drv.execute_script(RECT, "video")
                 a0 = t()
                 e.dvoen(q[0] + q[2] * fx, q[1] + q[3] * 0.5)
-                time.sleep(1.2)
+                time.sleep(0.3)
+                e.snimka(f"dvoen-{'d' if fx > 0.5 else 'l'}")
+                time.sleep(0.9)
                 r[ime] = skok(a0, t())
                 zum.append(round(drv.execute_script("return window.visualViewport ? visualViewport.scale : 1"), 2))
             uvelichi = any(z > 1.01 for z in zum)
+            cyal = drv.execute_script(V + "return !!(document.fullscreenElement||document.webkitFullscreenElement||(v&&v.webkitDisplayingFullscreen));")
+            if cyal:  # излизаме, иначе Safari спира JS и следващите проверки висят
+                drv.execute_script(V + "try{ if(v.webkitExitFullscreen) v.webkitExitFullscreen(); if(document.exitFullscreen) document.exitFullscreen(); }catch(e){}")
+                time.sleep(1.5)
             ok = 12 <= r["дясно"] <= 19 and -19 <= r["ляво"] <= -12 and not uvelichi
-            bel = f"истински двоен тап: дясно {r['дясно']:+} с, ляво {r['ляво']:+} с; мащаб на страницата след тапа {zum}"
+            bel = f"истински двоен тап: дясно {r['дясно']:+} с, ляво {r['ляво']:+} с; мащаб на страницата след тапа {zum}; цял екран: {cyal}"
+            ok = ok and not cyal
             if uvelichi:
                 bel += " – СТРАНИЦАТА СЕ УВЕЛИЧАВА при двоен тап"
                 zaredi_video()  # за следващата проверка – страница без увеличение
@@ -179,12 +202,13 @@ def main():
         zap("двоен тап ±15 с", dvoen)
 
         def mini():
-            drv.execute_script("window.scrollTo(0,0)")
+            drv.execute_script(V + "try{ if(v && v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); }catch(e){} window.scrollTo(0,0);")
             pusni_pak(drv)
             for _ in range(6):
                 drv.execute_script("window.scrollBy(0, 300)")
                 time.sleep(0.4)
             time.sleep(2.5)
+            e.snimka("mini")
             r = drv.execute_script(V + "const q=v.getBoundingClientRect(); return {w:Math.round(q.width),h:Math.round(q.height),l:Math.round(q.left),t:Math.round(q.top),iw:innerWidth,ih:innerHeight,p:v.paused,z:window.visualViewport?visualViewport.scale:1};")
             ok = 50 < r["w"] < r["iw"] * 0.8 and r["t"] > r["ih"] * 0.3 and r["t"] + r["h"] <= r["ih"] + 2 and not r["p"]
             time.sleep(2)
@@ -201,8 +225,10 @@ def main():
             r = drv.execute_script("const b=document.querySelector('[data-mr-clip-box]').getBoundingClientRect(); return [+(b.width/b.height).toFixed(4), Math.round(b.top), Math.round(b.bottom), innerHeight];")
             lab = "const b=document.querySelector(\"[data-mr-clip-box] button[aria-label*='звука']\"); return b ? b.getAttribute('aria-label') : null;"
             a1 = drv.execute_script(lab)
+            e.snimka("riyl")
             t = e.tap_etiket("звука")
             time.sleep(1)
+            e.snimka("riyl-zvuk")
             a2 = drv.execute_script(lab)
             drv.execute_script("const f=document.querySelector('[data-mr-feed]'); if(f) f.scrollBy(0, f.clientHeight); else window.scrollBy(0, innerHeight*0.9);")  # следващият рийл (за кадрите)
             time.sleep(3)

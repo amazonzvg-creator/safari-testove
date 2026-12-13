@@ -19,14 +19,20 @@ CF_ID = os.environ.get("CF_ACCESS_CLIENT_ID", "")
 CF_SECRET = os.environ.get("CF_ACCESS_CLIENT_SECRET", "")
 LOCAL = os.environ.get("LOCAL_BASE", "http://127.0.0.1:8899").rstrip("/")
 
+MESTEN = re.compile(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?(?=[/?#]|$)", re.I)
+
+
 def request(flow: http.HTTPFlow) -> None:
-    if HOST and CF_ID and CF_SECRET and flow.request.host.lower() == HOST:
+    if not HOST:
+        return
+    if CF_ID and CF_SECRET and flow.request.host.lower() == HOST:
         flow.request.headers["CF-Access-Client-Id"] = CF_ID
         flow.request.headers["CF-Access-Client-Secret"] = CF_SECRET
-        # Origin/Referer към истинския адрес (Next.js сравнява Origin при server actions)
-        for h in ("Origin", "Referer"):
-            if h in flow.request.headers:
-                flow.request.headers[h] = flow.request.headers[h].replace(LOCAL, "https://" + HOST)
+    # Origin/Referer към истинския адрес за ВСЯКА заявка през проксито: Next.js сравнява Origin при server actions,
+    # а nginx (valid_referers) връща 403 за HLS сегментите, ако Referer е местният адрес (bild2, 13.12) – всеки порт.
+    for h in ("Origin", "Referer"):
+        if h in flow.request.headers:
+            flow.request.headers[h] = MESTEN.sub("https://" + HOST, flow.request.headers[h])
 
 
 def _swap(s: str) -> str:
