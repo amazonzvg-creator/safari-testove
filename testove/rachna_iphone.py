@@ -106,7 +106,15 @@ def main():
     rez = []
     t_start = time.time()
 
-    drv, _ = drayver_ios(a.udid, a.ime)
+    try:
+        drv, _ = drayver_ios(a.udid, a.ime)
+    except Exception as ex:  # машината не пусна WebDriverAgent – записваме причината, вместо празен резултат
+        os.makedirs(os.path.join(KOREN, "izhod"), exist_ok=True)
+        with open(os.path.join(KOREN, "izhod", "rachna.json"), "w", encoding="utf-8") as f:
+            json.dump({"rezhim": "rachna-ios", "nachalo": round(t_start, 2), "rezultati": [{"ustroystvo": a.ime, "proverka": "ръчно: старт на iPhone", "ok": False,
+                       "belezhka": "сесията с iPhone не тръгна (WebDriverAgent): " + str(ex).split("\n")[0][:200], "sek": round(time.time() - t_start, 1)}]}, f, ensure_ascii=False, indent=1)
+        print("::error::сесията с iPhone не тръгна – тестът не е започнал (машината, не сайтът)", flush=True)
+        return 0
     e = Ekran(drv)
 
     def zap(ime, fn):
