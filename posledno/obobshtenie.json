@@ -1,14 +1,21 @@
 {
- "protsent": 97,
- "ok": 33,
+ "protsent": 94,
+ "ok": 32,
  "proverimi": 34,
  "problemi": [
   {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": false,
-   "belezhka": "50%:1761/1938 ms 95%:СТОИ",
-   "sek": 10.0
+   "belezhka": "50%:830/881 ms 95%:СТОИ",
+   "sek": 5.8
+  },
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "картина в картина",
+   "ok": false,
+   "belezhka": "бутонът не се натиска: Message: \n",
+   "sek": 0.0
   }
  ],
  "np": 4
