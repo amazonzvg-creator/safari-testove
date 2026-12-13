@@ -149,9 +149,9 @@ def main():
             t0 = time.time()
             time.sleep(3)
             e.snimka("pusk-3s")
-            ok = proverki.chakai(drv, V + "return !!v && v.currentTime>0.3 && !v.paused", 30)
+            ok = proverki.chakai(drv, V + "return !!v && v.currentTime>0.3 && !v.paused", 60)  # native HLS в симулатора тръгва за ~30 с
             st = drv.execute_script(V + "return {m:v.muted, h:v.videoHeight, e:(window.__mrDiag||{}).engine||null}")
-            sledi = ("върви след %.1f с" % (time.time() - t0)) if ok else "НЕ тръгна за 30 с"
+            sledi = ("върви след %.1f с" % (time.time() - t0)) if ok else "НЕ тръгна за 60 с"
             return ok, f"докосване на бутона „Пусни“ (по етикет) → {sledi}, {st}, калибриране {kal}"
 
         zap("пускане", pusk)
@@ -194,12 +194,13 @@ def main():
                 r[ime] = skok(a0, t())
                 zum.append(round(drv.execute_script("return window.visualViewport ? visualViewport.scale : 1"), 2))
             uvelichi = any(z > 1.01 for z in zum)
+            taps = drv.execute_script("const d=window.__mrDiag||{}; return d.taps ? JSON.stringify(d.taps).slice(0,200) : null;")  # ако плейърът ги записва
             cyal = drv.execute_script(V + "return !!(document.fullscreenElement||document.webkitFullscreenElement||(v&&v.webkitDisplayingFullscreen));")
             if cyal:  # излизаме, иначе Safari спира JS и следващите проверки висят
                 drv.execute_script(V + "try{ if(v.webkitExitFullscreen) v.webkitExitFullscreen(); if(document.exitFullscreen) document.exitFullscreen(); }catch(e){}")
                 time.sleep(1.5)
             ok = 12 <= r["дясно"] <= 19 and -19 <= r["ляво"] <= -12 and not uvelichi
-            bel = f"истински двоен тап: дясно {r['дясно']:+} с, ляво {r['ляво']:+} с; мащаб на страницата след тапа {zum}; цял екран: {cyal}"
+            bel = f"истински двоен тап: дясно {r['дясно']:+} с, ляво {r['ляво']:+} с; мащаб на страницата след тапа {zum}; цял екран: {cyal}; __mrDiag.taps: {taps}"
             ok = ok and not cyal
             if uvelichi:
                 bel += " – СТРАНИЦАТА СЕ УВЕЛИЧАВА при двоен тап"
