@@ -1,22 +1,29 @@
 {
- "protsent": 94,
- "ok": 32,
- "proverimi": 34,
+ "protsent": 88,
+ "ok": 22,
+ "proverimi": 25,
  "problemi": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "рийл 9:16 и бутоните в кадъра",
+   "proverka": "картинки и скелети",
    "ok": false,
-   "belezhka": "370x657 (=0.5625), кадър 57..714 под хедъра до 57, екран 402x714, бутони в кадъра 2/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 10.6
+   "belezhka": "картинки 0/0, счупени 0, скелети 0, чакане +14.2 с",
+   "sek": 20.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео тръгва",
+   "ok": false,
+   "belezhka": "старт 40.9 с, {'src': 'https://', 'rs': 0, 'err': 4, 'h': 0}, диагн. {'btn': 1, 'video': 1, 'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'hevc': 'probably', 'av1': 'probably'}, {'buttons': 6, 'iframes': 0, 'player': 1, 'text': 1487, 'ready': 'complete', 'proto': 'http:', 'appErr': False, 'e404': False, 'e500': False, 'access': False}, mrDiag={\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}, конзола: ['Fetch API cannot load /terms?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /usloviya-studia?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /privacy?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /cookies?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Fetch API cannot load /report?_rsc=sW2A7HEmFQnSVIMx due to access control checks. @ /_next/static/chunks/172osxae2kyqt.js:1:34431', 'Failed to load resource: the server responded with a status of 403 () @ /v/u9pYVGS7RKHYbcX_Stln5w/1797181200/58572665-f533-4f27-a0eb-74eca79cd3a7/hls/720p5uzo2/in:0:0']",
+   "sek": 41.3
   },
   {
    "ustroystvo": "Safari Mac",
-   "proverka": "рийл 9:16 и бутоните в кадъра",
+   "proverka": "видео тръгва",
    "ok": false,
-   "belezhka": "445x791 (=0.5625), кадър 57..848 под хедъра до 57, екран 1440x848, бутони в кадъра 2/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 3.7
+   "belezhka": "старт 40.7 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, диагн. {'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'av1': '', 'btn': 1, 'video': 1, 'hevc': 'probably'}, {'player': 1, 'buttons': 7, 'appErr': False, 'e404': False, 'proto': 'https:', 'access': False, 'iframes': 0, 'text': 1499, 'e500': False, 'ready': 'complete'}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false}}, конзола: недостъпна (WebDriverException)",
+   "sek": 40.8
   }
  ],
- "np": 4
+ "np": 3
 }
