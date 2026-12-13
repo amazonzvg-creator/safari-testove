@@ -117,6 +117,11 @@ def main():
         return 0
     e = Ekran(drv)
 
+    def zapishi():
+        os.makedirs(os.path.join(KOREN, "izhod"), exist_ok=True)
+        with open(os.path.join(KOREN, "izhod", "rachna.json"), "w", encoding="utf-8") as f:
+            json.dump({"rezhim": "rachna-ios", "nachalo": round(t_start, 2), "rezultati": rez}, f, ensure_ascii=False, indent=1)
+
     def zap(ime, fn):
         t0 = time.time()
         e.snimka(f"t{len(rez) + 1}-predi")
@@ -128,6 +133,7 @@ def main():
                     "ot": round(t0, 2), "do": round(time.time(), 2)})  # времената – за намиране на мястото в кадрите
         print(f"[{a.ime}] ръчно: {ime}: {'OK' if ok else ('н/п' if ok is None else 'ПРОБЛЕМ')} – {bel}", flush=True)
         e.snimka(f"t{len(rez)}-sled")
+        zapishi()  # след всяка стъпка – ако работният процес спре по време, частичният резултат остава
         time.sleep(1.5)  # пауза, за да се вижда на кадрите
 
 

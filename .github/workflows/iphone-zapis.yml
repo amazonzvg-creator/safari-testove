@@ -37,6 +37,7 @@ jobs:
           fin=$(curl -s -o /dev/null -L --max-redirs 5 --retry 3 --retry-all-errors -w '%{http_code} %{url_effective}' "$TEST_URL/")
           case "$fin" in 200\ *cloudflareaccess*) echo "::error::Сайтът е зад Cloudflare Access – тази проверка работи само без него"; exit 1;; 200\ *) echo "Сайтът: отворен";; *) echo "::error::Сайтът: $fin"; exit 1;; esac
       - name: iPhone симулатор + Appium + запис
+        timeout-minutes: 38
         run: |
           npm install -g --silent appium@latest > /tmp/npm.log 2>&1 || { echo "::error::npm appium: $(tail -3 /tmp/npm.log | tr '\n' ' ' | cut -c1-300)"; exit 1; }
           appium driver install xcuitest > /tmp/drv.log 2>&1 || { echo "::error::xcuitest: $(tail -5 /tmp/drv.log | tr '\n' ' ' | cut -c1-400)"; exit 1; }
@@ -61,7 +62,8 @@ jobs:
           mkdir -p izhod
           python testove/kadri.py "$UDID" start
           sleep 2
-          python testove/rachna_iphone.py --udid "$UDID" --ime "$IME" || echo "::warning::rachna_iphone.py върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
+          # твърд таймер 22 мин (perl alarm – на macOS няма timeout), за да остане време за кадрите и криптирането
+          perl -e 'alarm shift; exec @ARGV' 1320 python testove/rachna_iphone.py --udid "$UDID" --ime "$IME" || echo "::warning::rachna_iphone.py върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
           python testove/kadri.py "$UDID" stop
           ls -la izhod
       - name: Криптиране и качване в клон zapisi (без нищо некриптирано от сайта)
