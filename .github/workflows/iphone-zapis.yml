@@ -1,13 +1,13 @@
 name: iPhone – ръчна проверка със запис
 
 # Ръчна проверка на 5-те точки в iPhone симулатора с истински докосвания (XCUITest) + запис на екрана.
-# Записът се криптира с публичния ключ от kluch/ (частният ключ НЕ е тук) и се качва в клон „zapisi“.
+# Кадрите (simctl screenshot) се криптират с публичния ключ от kluch/ (частният ключ НЕ е тук) и се качва в клон „zapisi“.
 # Без secrets – тестовият сайт е отворен; ако е зад Cloudflare Access, работният процес спира.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["testove/rachna_iphone.py", "testove/kriptirai.py", ".github/workflows/iphone-zapis.yml"]
+    paths: ["testove/rachna_iphone.py", "testove/kadri.py", "testove/kriptirai.py", ".github/workflows/iphone-zapis.yml"]
 
 permissions:
   contents: write   # само за клон „zapisi“ (криптиран запис + JSON с числа)
@@ -59,17 +59,17 @@ jobs:
           nohup appium --log-level warn >/tmp/appium.log 2>&1 &
           for i in $(seq 1 60); do curl -s http://127.0.0.1:4723/status >/dev/null && break; sleep 1; done
           mkdir -p izhod
-          xcrun simctl io "$UDID" recordVideo --codec=h264 --force izhod/iphone.mp4 & REC=$!
+          python testove/kadri.py "$UDID" start & KADRI=$!
           sleep 2
           python testove/rachna_iphone.py --udid "$UDID" --ime "$IME" || echo "::warning::rachna_iphone.py върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
-          kill -INT $REC || true; sleep 4
+          python testove/kadri.py "$UDID" stop; wait $KADRI || true
           ls -la izhod
       - name: Криптиране и качване в клон zapisi (без нищо некриптирано от сайта)
         if: always()
         run: |
           mkdir -p /tmp/zap
-          [ -f izhod/iphone.mp4 ] && python testove/kriptirai.py izhod/iphone.mp4 /tmp/zap/iphone.mp4.enc
-          rm -f izhod/iphone.mp4
+          [ -f izhod/kadri.tar ] && python testove/kriptirai.py izhod/kadri.tar /tmp/zap/kadri.tar.enc
+          rm -f izhod/kadri.tar; rm -rf /tmp/kadri
           [ -f izhod/rachna.json ] && cp izhod/rachna.json /tmp/zap/
           python -c "import json;print(json.dumps({'run':'${{ github.run_id }}','sha':'${{ github.sha }}'}))" > /tmp/zap/pusk.json
           if [ -f izhod/rachna.json ]; then python - <<'PY'
