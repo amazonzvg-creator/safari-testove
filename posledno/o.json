@@ -1,22 +1,7 @@
 {
- "protsent": 94,
- "ok": 32,
- "proverimi": 34,
- "problemi": [
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "превъртане 50/95%",
-   "ok": false,
-   "belezhka": "грешка: Alert Text: None",
-   "sek": 6.0
-  },
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "мини-плейър при скрол",
-   "ok": false,
-   "belezhka": "370x208 @16,-1370 (екран 402x714), пауза",
-   "sek": 22.0
-  }
- ],
- "np": 4
+ "protsent": 100,
+ "ok": 17,
+ "proverimi": 17,
+ "problemi": [],
+ "np": 2
 }
