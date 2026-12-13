@@ -1,22 +1,15 @@
 {
  "protsent": 94,
- "ok": 32,
- "proverimi": 34,
+ "ok": 16,
+ "proverimi": 17,
  "problemi": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": false,
-   "belezhka": "50%:830/881 ms 95%:СТОИ",
-   "sek": 5.8
-  },
-  {
-   "ustroystvo": "Safari Mac",
-   "proverka": "картина в картина",
-   "ok": false,
-   "belezhka": "бутонът не се натиска: Message: \n",
-   "sek": 0.0
+   "belezhka": "50%:918/1030 ms 95%:СТОИ",
+   "sek": 6.0
   }
  ],
- "np": 4
+ "np": 2
 }
