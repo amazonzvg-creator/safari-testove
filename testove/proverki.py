@@ -147,17 +147,17 @@ def pusni(drv, c, sek=30):
 
 
 def prevartane(drv):
-    r = drv.execute_async_script(
-        """
-        const done=arguments[arguments.length-1]; const v=document.querySelector('video'); const out=[];
-        (async()=>{for(const f of [0.5,0.95]){const s=performance.now(); v.currentTime=v.duration*f; let ok=false;
-          for(let i=0;i<300;i++){ if(!v.seeking&&v.readyState>=3){ok=true;break;} await new Promise(r=>setTimeout(r,100)); }
-          const c=v.currentTime; await new Promise(r=>setTimeout(r,1500));
-          out.push(Math.round(f*100)+'%:'+(ok&&v.currentTime>c?((performance.now()-s-1500)/1000).toFixed(1)+'s':'СТОИ'));}
-          done(out);})();
-        """
-    )
-    return all("СТОИ" not in x for x in r), " ".join(r)
+    # bild2 13.12: без execute_async_script – на iPhone (Appium/XCUITest) асинхронният скрипт пада с „Alert Text: None“
+    # и при hls.js, и при native. Кратки синхронни проверки от Python, времето се мери с часовника на страницата.
+    out = []
+    for f in (0.5, 0.95):
+        t0 = drv.execute_script("const v=document.querySelector('video'); v.currentTime=v.duration*arguments[0]; return performance.now();", f)
+        ok = chakai(drv, "const v=document.querySelector('video'); return !v.seeking && v.readyState>=3;", 30, 0.2)
+        c, t1 = drv.execute_script("const v=document.querySelector('video'); return [v.currentTime, performance.now()];")
+        time.sleep(1.5)
+        c2 = drv.execute_script("return document.querySelector('video').currentTime")
+        out.append(f"{round(f*100)}%:" + (f"{(t1 - t0) / 1000:.1f}s" if ok and c2 > c else "СТОИ"))
+    return all("СТОИ" not in x for x in out), " ".join(out)
 
 
 def pregled(drv, c):
@@ -198,7 +198,9 @@ def pregled(drv, c):
 
 def mini_pleyar(drv):
     # Независимо от предната проверка: видеото трябва да върви преди скрола (мини-плейърът излиза само докато върви).
-    drv.execute_script("window.scrollTo(0,0); const v=document.querySelector('video'); if(v && v.paused){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }")
+    # bild2 13.12: play() без жест на потребителя е позволен на iPhone само без звук – иначе Safari го отказва и видеото остава
+    # на пауза (след предните проверки iOS може да го е спрял). Беззвучно пускане е честно: проверката е за малкия прозорец.
+    drv.execute_script("window.scrollTo(0,0); const v=document.querySelector('video'); if(v && v.paused){ v.muted=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }")
     chakai(drv, "const v=document.querySelector('video'); return !!v && !v.paused && v.currentTime > 0;", 15)
     for _ in range(6):
         drv.execute_script("window.scrollBy(0, 300)")
