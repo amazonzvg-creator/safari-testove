@@ -4,11 +4,11 @@
  "proverimi": 34,
  "problemi": [
   {
-   "ustroystvo": "Safari Mac",
-   "proverka": "картина в картина",
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "мини-плейър при скрол",
    "ok": false,
-   "belezhka": "бутонът не се натиска: Message: ; For documentation on this error, please visit: ht",
-   "sek": 0.1
+   "belezhka": "грешка: Alert Text: None",
+   "sek": 35.3
   }
  ],
  "np": 4
