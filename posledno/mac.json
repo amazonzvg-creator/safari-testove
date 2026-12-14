@@ -1,55 +1,55 @@
 {
  "rezhim": "mac",
- "sek": 114,
+ "sek": 105,
  "rezultati": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 20.6
+   "sek": 10.7
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "картинки и скелети",
    "ok": true,
    "belezhka": "картинки 28/28, счупени 0, скелети 0",
-   "sek": 6.2
+   "sek": 6.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.9
+   "sek": 3.4
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.7
+   "sek": 2.7
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.8
+   "sek": 4.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.0
+   "sek": 6.0
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "рийл 9:16 и бутоните в кадъра",
    "ok": true,
    "belezhka": "445x791 (=0.5625), кадър 57..848 под хедъра до 57, екран 1440x848, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 5.2
+   "sek": 3.1
   },
   {
    "ustroystvo": "Safari Mac",
@@ -63,7 +63,7 @@
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 10.1
+   "sek": 9.1
   },
   {
    "ustroystvo": "Safari Mac",
@@ -77,7 +77,7 @@
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 4.3
+   "sek": 3.4
   },
   {
    "ustroystvo": "Safari Mac",
@@ -90,8 +90,8 @@
    "ustroystvo": "Safari Mac",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 3.9 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false},\"taps\":[{\"t\":5502,\"ev\":\"pointerup\",\"pt\":\"mouse\",\"x\":492,\"side\":\"l\",\"tgt\":\"path\",\"res\":\"контрол\"}],\"seeks\":[{\"to\":0,\"t0\":7454,\"mode\":\"hls\",\"seekedMs\":1378,\"playingMs\":1805}]}",
-   "sek": 3.9
+   "belezhka": "старт 4.2 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false},\"taps\":[{\"t\":4560,\"ev\":\"pointerup\",\"pt\":\"mouse\",\"x\":492,\"side\":\"l\",\"tgt\":\"path\",\"res\":\"контрол\"}],\"seeks\":[{\"to\":0,\"t0\":6132,\"mode\":\"hls\",\"seekedMs\":1925,\"playingMs\":2406}]}",
+   "sek": 4.2
   },
   {
    "ustroystvo": "Safari Mac",
@@ -104,8 +104,8 @@
    "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:2014/2261 ms 95%:2030/2628 ms",
-   "sek": 8.0
+   "belezhka": "50%:1602/1663 ms 95%:1313/1905 ms",
+   "sek": 6.8
   },
   {
    "ustroystvo": "Safari Mac",
@@ -126,14 +126,14 @@
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
-   "sek": 6.1
+   "sek": 6.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "картина в картина",
    "ok": true,
    "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.3
+   "sek": 0.4
   }
  ]
 }
