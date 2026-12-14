@@ -1,7 +1,15 @@
 {
- "protsent": 100,
- "ok": 34,
+ "protsent": 97,
+ "ok": 33,
  "proverimi": 34,
- "problemi": [],
+ "problemi": [
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "картина в картина",
+   "ok": false,
+   "belezhka": "бутонът не се натиска: Message: ; For documentation on this error, please visit: ht",
+   "sek": 0.1
+  }
+ ],
  "np": 4
 }
