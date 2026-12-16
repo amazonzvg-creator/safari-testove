@@ -159,7 +159,17 @@ def prevartane(drv):
         # bild2 3108: страницата сама мери превъртането (__mrDiag.seeks: seekedMs, playingMs) – по-точно от Appium
         sk = drv.execute_script("const s=(window.__mrDiag||{}).seeks; return (s&&s.length)?s[s.length-1]:null;")
         vreme = (f"{sk.get('seekedMs')}/{sk.get('playingMs')} ms" if isinstance(sk, dict) and sk.get("seekedMs") is not None else f"{(t1 - t0) / 1000:.1f}s")
-        out.append(f"{round(f*100)}%:" + (vreme if ok and c2 > c else "СТОИ"))
+        if ok and c2 > c:
+            out.append(f"{round(f*100)}%:{vreme}")
+        else:
+            # bild2 3683: при СТОИ – пълна диагностика (engine/fallback, seeks[].mode, буфер); домейните се махат – хранилището е публично
+            try:
+                import re as _re
+                dg = drv.execute_script("try{const v=document.querySelector('video');return JSON.stringify({d:window.__mrDiag,rs:v.readyState,p:v.paused,s:v.seeking,ns:v.networkState,ct:v.currentTime,b:[...Array(v.buffered.length)].map((_,i)=>[v.buffered.start(i)|0,v.buffered.end(i)|0]),src:(v.currentSrc||'').slice(0,5)})}catch(e){return 'грешка '+e}")
+                dg = _re.sub(r"(https?:)?//[^\s'\"/]+", "", str(dg))[:1500]
+            except Exception as e:
+                dg = type(e).__name__
+            out.append(f"{round(f*100)}%:СТОИ диагн={dg}")
     return all("СТОИ" not in x for x in out), " ".join(out)
 
 
