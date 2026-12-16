@@ -1,15 +1,7 @@
 {
- "protsent": 97,
- "ok": 33,
+ "protsent": 100,
+ "ok": 34,
  "proverimi": 34,
- "problemi": [
-  {
-   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
-   "proverka": "превъртане 50/95%",
-   "ok": false,
-   "belezhka": "50%:СТОИ 95%:2262/4021 ms",
-   "sek": 11.4
-  }
- ],
+ "problemi": [],
  "np": 4
 }
