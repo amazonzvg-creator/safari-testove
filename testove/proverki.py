@@ -102,6 +102,8 @@ def pusni(drv, c, sek=30):
     try:
         rt = drv.execute_script("try{return performance.getEntriesByType('resource').filter(e=>/\\.(m3u8|ts|m4s|mp4)(\\?|$)/.test(e.name)).slice(0,6).map(e=>[e.name.split('/').pop().split('?')[0].slice(-24),Math.round(e.startTime),Math.round(e.duration),e.transferSize||0])}catch(e){return 'грешка'}")
         bel += f", мрежа={rt}"
+        st0 = drv.execute_script("try{const s=(window.__mrDiag||{}).start;return s?JSON.stringify(Object.fromEntries(Object.entries(s).map(([k,v])=>[k,typeof v==='number'?Math.round(v):v]))):null}catch(e){return 'грешка'}")
+        bel += f", start={st0}"
     except Exception as e:
         bel += f", мрежа=недостъпна ({type(e).__name__})"
     if not tragna:
