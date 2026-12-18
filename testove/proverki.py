@@ -104,6 +104,8 @@ def pusni(drv, c, sek=30):
         bel += f", мрежа={rt}"
         st0 = drv.execute_script("try{const s=(window.__mrDiag||{}).start;return s?JSON.stringify(Object.fromEntries(Object.entries(s).map(([k,v])=>[k,typeof v==='number'?Math.round(v):v]))):null}catch(e){return 'грешка'}")
         bel += f", start={st0}"
+        ev = drv.execute_script("try{const d=window.__mrDiag||{};return JSON.stringify({ev:(d.ev||[]).map(x=>[Math.round(x.t),x.e,x.p?1:0,x.rs,x.m?1:0,Math.round((x.ct||0)*10)/10]),ads:window.__mrAds||null}).slice(0,2500)}catch(e){return 'грешка'}")
+        bel += f", ev={ev}"
     except Exception as e:
         bel += f", мрежа=недостъпна ({type(e).__name__})"
     if not tragna:
