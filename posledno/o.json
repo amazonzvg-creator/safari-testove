@@ -1,7 +1,15 @@
 {
- "protsent": 100,
- "ok": 34,
- "proverimi": 34,
- "problemi": [],
- "np": 4
+ "protsent": 94,
+ "ok": 17,
+ "proverimi": 18,
+ "problemi": [
+  {
+   "ustroystvo": "ios",
+   "proverka": "пускане на браузъра",
+   "ok": false,
+   "belezhka": "Message: The remote debugger did not return any connected web applications after 5117ms. Make sure your web application is debuggable and could be inspected in Safari Web Inspector. You may try to cha",
+   "sek": 0
+  }
+ ],
+ "np": 2
 }
