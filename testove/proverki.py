@@ -89,7 +89,23 @@ def pusni(drv, c, sek=30):
             btn[0].click()
         except Exception:
             drv.execute_script("arguments[0].click()", btn[0])
-    tragna = chakai(drv, "const v=document.querySelector('video');return !!v&&v.currentTime>0.3", sek)
+    # bild2 3981: при отказ (NotAllowedError) плейърът връща бутона „Пусни“ (data-mr-blocked="1") – човек натиска пак;
+    # тестът прави същото (до 2 пъти) и записва колко повторни натискания са били нужни
+    povt = 0
+    kraj = time.time() + sek
+    tragna = False
+    while time.time() < kraj:
+        if drv.execute_script("const v=document.querySelector('video');return !!v&&v.currentTime>0.3"):
+            tragna = True
+            break
+        bl = drv.find_elements(By.CSS_SELECTOR, '[data-mr-blocked="1"]')
+        if bl and povt < 2:
+            try:
+                bl[0].click()
+            except Exception:
+                drv.execute_script("arguments[0].click()", bl[0])
+            povt += 1
+        time.sleep(0.5)
     if not tragna:
         # втори опит – беззвучно пускане (политиките за автоматично пускане в Safari)
         drv.execute_script("const v=document.querySelector('video'); if(v){v.muted=true; v.play().catch(()=>{});}")
@@ -97,7 +113,7 @@ def pusni(drv, c, sek=30):
     st = drv.execute_script(
         "const v=document.querySelector('video');return v?{src:(v.currentSrc||'').slice(0,8),rs:v.readyState,err:v.error&&v.error.code,h:v.videoHeight}:null"
     )
-    bel = f"старт {time.time() - t0:.1f} с, {st}"
+    bel = f"старт {time.time() - t0:.1f} с, повторни „Пусни“ {povt}, звук вкл. бутон {bool(drv.find_elements(By.CSS_SELECTOR, '[data-mr-unmute]'))}, {st}"
     # bild2 3963: времена на мрежата за плейлистите и сегментите (без домейн) – мрежа или плейър при бавен старт
     try:
         rt = drv.execute_script("try{return performance.getEntriesByType('resource').filter(e=>/\\.(m3u8|ts|m4s|mp4)(\\?|$)/.test(e.name)).slice(0,6).map(e=>[e.name.split('/').pop().split('?')[0].slice(-24),Math.round(e.startTime),Math.round(e.duration),e.transferSize||0])}catch(e){return 'грешка'}")
