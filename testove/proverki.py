@@ -98,6 +98,12 @@ def pusni(drv, c, sek=30):
         "const v=document.querySelector('video');return v?{src:(v.currentSrc||'').slice(0,8),rs:v.readyState,err:v.error&&v.error.code,h:v.videoHeight}:null"
     )
     bel = f"старт {time.time() - t0:.1f} с, {st}"
+    # bild2 3963: времена на мрежата за плейлистите и сегментите (без домейн) – мрежа или плейър при бавен старт
+    try:
+        rt = drv.execute_script("try{return performance.getEntriesByType('resource').filter(e=>/\\.(m3u8|ts|m4s|mp4)(\\?|$)/.test(e.name)).slice(0,6).map(e=>[e.name.split('/').pop().split('?')[0].slice(-24),Math.round(e.startTime),Math.round(e.duration),e.transferSize||0])}catch(e){return 'грешка'}")
+        bel += f", мрежа={rt}"
+    except Exception as e:
+        bel += f", мрежа=недостъпна ({type(e).__name__})"
     if not tragna:
         # диагностика без съдържание от сайта (публично хранилище): само броеве и възможности на браузъра
         d = drv.execute_script(
