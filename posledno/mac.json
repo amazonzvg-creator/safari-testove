@@ -1,13 +1,13 @@
 {
  "rezhim": "mac",
- "sek": 65,
+ "sek": 91,
  "rezultati": [
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.6
+   "sek": 10.1
   },
   {
    "ustroystvo": "Safari Mac",
@@ -21,35 +21,35 @@
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.9
+   "sek": 3.3
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 2.9
+   "sek": 4.6
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.6
+   "sek": 4.6
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.4
+   "sek": 5.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "рийл 9:16 и бутоните в кадъра",
    "ok": true,
    "belezhka": "445x791 (=0.5625), кадър 57..848 под хедъра до 57, екран 1440x848, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 2.9
+   "sek": 3.9
   },
   {
    "ustroystvo": "Safari Mac",
@@ -63,7 +63,7 @@
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 5.8
+   "sek": 7.8
   },
   {
    "ustroystvo": "Safari Mac",
@@ -77,21 +77,21 @@
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 3.7
+   "sek": 3.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 1.1
+   "sek": 1.0
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 2.8 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, мрежа=[['master.m3u8', 4779, 159, 534], ['index.m3u8', 4943, 410, 1950], ['init.mp4', 5360, 554, 1724], ['seg_00000.m4s', 5360, 693, 2057696], ['seg_00001.m4s', 6181, 333, 2499846], ['seg_00002.m4s', 6530, 192, 1715491]], start={\"prep0\":1739,\"prepAv1\":1744,\"prepHls\":2049,\"prepDone\":2049,\"begin\":4773,\"src\":4775,\"meta\":6166,\"canplay\":6208,\"playing\":6208}, ev={\"ev\":[[4776,\"play:tap\",1,0,0,0],[4778,\"emptied\",0,0,0,0],[4779,\"play\",0,0,0,0],[4779,\"waiting\",0,0,0,0],[6166,\"loadedmetadata\",0,1,0,0],[6166,\"play:meta\",0,1,0,0],[6208,\"canplay\",0,4,0,0],[6208,\"playing\",0,4,0,0],[6208,\"canplaythrough\",0,4,0,0],[6373,\"seeking\",0,4,0,0.2],[6903,\"seeked\",0,4,0,0.2]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":1739,\"prepAv1\":1744,\"prepHls\":2049,\"prepDone\":2049,\"begin\":4773,\"src\":4775,\"meta\":6166,\"canplay\":6208,\"playing\":6208},\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false},\"taps\":[{\"t\":4772,\"ev\":\"pointerup\",\"pt\":\"mouse\",\"x\":4",
-   "sek": 2.8
+   "belezhka": "старт 3.9 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, мрежа=[['master.m3u8', 4090, 195, 534], ['index.m3u8', 4303, 414, 1950], ['init.mp4', 4738, 673, 1724], ['seg_00000.m4s', 4738, 838, 2057696], ['seg_00001.m4s', 6019, 739, 2499846], ['seg_00002.m4s', 6881, 770, 1715491]], start={\"prep0\":803,\"prepAv1\":809,\"prepHls\":1144,\"prepDone\":1145,\"begin\":4055,\"src\":4082,\"meta\":5958,\"canplay\":6088,\"playing\":6089}, ev={\"ev\":[[4085,\"play:tap\",1,0,0,0],[4090,\"emptied\",0,0,0,0],[4094,\"play\",0,0,0,0],[4095,\"waiting\",0,0,0,0],[5958,\"loadedmetadata\",0,1,0,0],[5958,\"play:meta\",0,1,0,0],[6088,\"canplay\",0,4,0,0],[6089,\"playing\",0,4,0,0],[6093,\"canplaythrough\",0,4,0,0],[6167,\"seeking\",0,4,0,0.2],[7334,\"seeked\",0,4,0,0.2]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":803,\"prepAv1\":809,\"prepHls\":1144,\"prepDone\":1145,\"begin\":4055,\"src\":4082,\"meta\":5958,\"canplay\":6088,\"playing\":6089},\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false},\"taps\":[{\"t\":4054,\"ev\":\"pointerup\",\"pt\":\"mouse\",\"x\":492",
+   "sek": 3.9
   },
   {
    "ustroystvo": "Safari Mac",
@@ -104,15 +104,15 @@
    "ustroystvo": "Safari Mac",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:636/678 ms 95%:683/1355 ms",
-   "sek": 4.8
+   "belezhka": "50%:658/739 ms 95%:1337/1931 ms",
+   "sek": 5.5
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "преглед на кадъра",
    "ok": true,
    "belezhka": "3 елемент(а) с кадър над лентата",
-   "sek": 3.8
+   "sek": 3.9
   },
   {
    "ustroystvo": "Safari Mac",
@@ -126,14 +126,14 @@
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "360x203 @1053,634 (екран 1440x848), върви",
-   "sek": 5.7
+   "sek": 5.8
   },
   {
    "ustroystvo": "Safari Mac",
    "proverka": "картина в картина",
    "ok": true,
    "belezhka": "влезе в картина в картина (поддръжка {'std': True, 'webkit': True})",
-   "sek": 0.1
+   "sek": 0.7
   }
  ]
 }

@@ -1,13 +1,139 @@
 {
  "rezhim": "ios",
- "sek": 1297,
+ "sek": 712,
  "rezultati": [
   {
-   "ustroystvo": "ios",
-   "proverka": "пускане на браузъра",
-   "ok": false,
-   "belezhka": "Message: The remote debugger did not return any connected web applications after 5117ms. Make sure your web application is debuggable and could be inspected in Safari Web Inspector. You may try to cha",
-   "sek": 0
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница nachalo",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 9.6
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "картинки и скелети",
+   "ok": true,
+   "belezhka": "картинки 2/8, счупени 0, скелети 0",
+   "sek": 6.8
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница tarsachka",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 9.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница vhod",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 4.2
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница registratsiya",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 3.8
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "страница marbiton",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 8.5
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "рийл 9:16 и бутоните в кадъра",
+   "ok": true,
+   "belezhka": "370x657 (=0.5625), кадър 57..714 под хедъра до 57, екран 402x714, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
+   "sek": 9.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "MarbiTon без емоджи (вкл. ▶)",
+   "ok": true,
+   "belezhka": "няма",
+   "sek": 1.2
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "„Провери пощата си“ (1780)",
+   "ok": true,
+   "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
+   "sek": 15.2
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "React #418 на публичните страници",
+   "ok": true,
+   "belezhka": "няма React #418 на /, /privacy, /terms, /contact, /register, /login",
+   "sek": 34.2
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео страница",
+   "ok": true,
+   "belezhka": "отворена",
+   "sek": 7.0
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео без емоджи (вкл. ▶)",
+   "ok": true,
+   "belezhka": "няма",
+   "sek": 1.1
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео тръгва",
+   "ok": true,
+   "belezhka": "старт 31.0 с, {'src': 'https://', 'rs': 4, 'err': None, 'h': 720}, мрежа=[['index.m3u8', 7588, 553, 4704], ['init.mp4', 9418, 721, 1711], ['seg_00000.m4s', 10258, 1528, 2056913], ['seg_00001.m4s', 11950, 679, 2498848], ['seg_00002.m4s', 12794, 233, 1714722], ['seg_00003.m4s', 13076, 598, 2000107]], start={\"prep0\":3284,\"prepAv1\":3308,\"prepDone\":3322,\"begin\":7401,\"src\":7402,\"meta\":8725,\"canplay\":11945,\"playing\":37752}, ev={\"ev\":[[7404,\"play:tap\",1,0,0,0],[7457,\"play\",0,0,0,0],[7457,\"waiting\",0,0,0,0],[8725,\"loadedmetadata\",0,1,0,0],[8725,\"play:meta\",0,1,0,0],[10221,\"playErr:tap:NotAllowedError\",1,1,0,0],[10221,\"playErr:meta:NotAllowedError\",1,1,0,0],[10226,\"pause\",1,1,0,0],[11945,\"canplay\",1,4,0,0],[11945,\"canplaythrough\",1,4,0,0],[21154,\"stalled\",1,4,0,0],[37751,\"play\",0,4,1,0],[37752,\"playing\",0,4,1,0]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":3284,\"prepAv1\":3308,\"prepDone\":3322,\"begin\":7401,\"src\":7402,\"meta\":8725,\"canplay\":11945,\"playing\":37752},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":7404,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"ct\":0},",
+   "sek": 31.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "плейър на iPhone = вграден HLS",
+   "ok": true,
+   "belezhka": "двигател native, превключен False",
+   "sek": 0.0
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "превъртане 50/95%",
+   "ok": true,
+   "belezhka": "50%:1734/1820 ms 95%:686/1186 ms",
+   "sek": 7.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "двоен тап ±15 с",
+   "ok": null,
+   "belezhka": "докосванията не се изпълниха в този драйвер: Message: The calibration overlay has not observed this tap yet\nStacktrace:\nUnkno",
+   "sek": 123.0
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "плъзгач за звука",
+   "ok": true,
+   "belezhka": "{'smenia': True, 'plazgach': True, 'plazgach_raboti': True, 'buton': True, 'buton_raboti': True}",
+   "sek": 0.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "мини-плейър при скрол",
+   "ok": true,
+   "belezhka": "289x163 @101,539 (екран 402x714), върви",
+   "sek": 15.3
+  },
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "картина в картина",
+   "ok": null,
+   "belezhka": "браузърът не поддържа картина в картина – бутонът правилно липсва ({'std': False, 'webkit': False})",
+   "sek": 0.1
   }
  ]
 }
