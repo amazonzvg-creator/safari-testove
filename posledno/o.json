@@ -1,7 +1,15 @@
 {
- "protsent": 100,
- "ok": 34,
- "proverimi": 34,
- "problemi": [],
+ "protsent": 97,
+ "ok": 28,
+ "proverimi": 29,
+ "problemi": [
+  {
+   "ustroystvo": "Safari Mac",
+   "proverka": "видео тръгва",
+   "ok": false,
+   "belezhka": "старт 40.3 с, {'rs': 4, 'err': None, 'src': 'blob:htt', 'h': 720}, диагн. {'secure': True, 'mse': True, 'hls': 'maybe', 'h264': 'probably', 'av1': '', 'btn': 1, 'video': 1, 'hevc': 'probably'}, {'player': 1, 'buttons': 8, 'appErr': False, 'e404': False, 'proto': 'https:', 'access': False, 'iframes': 0, 'text': 1531, 'e500': False, 'ready': 'complete'}, mrDiag={\"engine\":\"hlsjs\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":true,\"av1\":{\"s720\":false,\"s4k\":false},\"taps\":[{\"t\":4975,\"ev\":\"pointerup\",\"pt\":\"mouse\",\"x\":492,\"side\":\"l\",\"tgt\":\"path\",\"res\":\"контрол\"}],\"seeks\":[{\"to\":0,\"t0\":7030,\"mode\":\"hls\",\"seekedMs\":1370}]}, конзола: недостъпна (WebDriverException)",
+   "sek": 40.4
+  }
+ ],
  "np": 4
 }
