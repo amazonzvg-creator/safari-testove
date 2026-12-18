@@ -1,55 +1,55 @@
 {
  "rezhim": "ios",
- "sek": 700,
+ "sek": 774,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 24.7
+   "sek": 9.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
    "ok": true,
-   "belezhka": "картинки 8/8, счупени 0, скелети 0",
-   "sek": 6.2
+   "belezhka": "картинки 6/8, счупени 0, скелети 0",
+   "sek": 6.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 5.4
+   "sek": 7.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 14.4
+   "sek": 34.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 19.2
+   "sek": 6.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 10.2
+   "sek": 9.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "рийл 9:16 и бутоните в кадъра",
    "ok": true,
    "belezhka": "370x657 (=0.5625), кадър 57..714 под хедъра до 57, екран 402x714, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 6.1
+   "sek": 5.5
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
@@ -63,77 +63,77 @@
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 12.0
+   "sek": 13.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "React #418 на публичните страници",
    "ok": true,
    "belezhka": "няма React #418 на /, /privacy, /terms, /contact, /register, /login",
-   "sek": 45.5
+   "sek": 49.1
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 13.2
+   "sek": 17.5
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 1.1
+   "sek": 1.9
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 31.1 с, {'src': 'https://', 'rs': 4, 'err': None, 'h': 720}, мрежа=[['index.m3u8', 10837, 535, 4727], ['init.mp4', 11491, 739, 1724], ['seg_00000.m4s', 12281, 1325, 2057696], ['seg_00001.m4s', 14059, 932, 2499846], ['seg_00002.m4s', 15031, 706, 1715491], ['seg_00003.m4s', 15776, 1336, 2000915]], start={\"prep0\":5806,\"prepAv1\":5824,\"prepDone\":5828,\"begin\":10672,\"src\":10673,\"meta\":11422,\"canplay\":13973,\"playing\":40895}, mrDiag={\"start\":{\"prep0\":5806,\"prepAv1\":5824,\"prepDone\":5828,\"begin\":10672,\"src\":10673,\"meta\":11422,\"canplay\":13973,\"playing\":40895},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false}}",
-   "sek": 31.4
+   "belezhka": "старт 32.0 с, {'src': 'https://', 'rs': 4, 'err': None, 'h': 720}, мрежа=[['index.m3u8', 17191, 583, 4809], ['init.mp4', 18264, 104, 1724], ['seg_00000.m4s', 18470, 3465, 2057696], ['seg_00001.m4s', 22803, 3106, 2499846], ['seg_00002.m4s', 25969, 889, 1715491], ['seg_00003.m4s', 26885, 530, 2000915]], start={\"prep0\":11028,\"prepAv1\":11057,\"prepDone\":11058,\"begin\":16937,\"src\":16938,\"meta\":18092,\"canplay\":25949,\"playing\":47178}, ev={\"ev\":[[16941,\"play:tap\",1,0,0,0],[17020,\"play\",0,0,0,0],[17020,\"waiting\",0,0,0,0],[18092,\"loadedmetadata\",0,1,0,0],[18092,\"play:meta\",0,1,0,0],[18454,\"playErr:tap:NotAllowedError\",1,1,0,0],[18454,\"playErr:meta:NotAllowedError\",1,1,0,0],[18458,\"pause\",1,1,0,0],[21173,\"stalled\",1,1,0,0],[25748,\"stalled\",1,2,0,0],[25949,\"canplay\",1,4,0,0],[25949,\"canplaythrough\",1,4,0,0],[42255,\"stalled\",1,4,0,0],[47177,\"play\",0,4,1,0],[47178,\"playing\",0,4,1,0]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":11028,\"prepAv1\":11057,\"prepDone\":11058,\"begin\":16937,\"src\":16938,\"meta\":18092,\"canplay\":25949,\"playing\":47178},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":16941,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"",
+   "sek": 32.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "плейър на iPhone = вграден HLS",
    "ok": true,
    "belezhka": "двигател native, превключен False",
-   "sek": 0.1
+   "sek": 0.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "превъртане 50/95%",
    "ok": true,
-   "belezhka": "50%:1809/2014 ms 95%:1608/2109 ms",
-   "sek": 7.8
+   "belezhka": "50%:8887/8923 ms 95%:1102/1604 ms",
+   "sek": 13.7
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": null,
    "belezhka": "докосванията не се изпълниха в този драйвер: Message: The calibration overlay has not observed this tap yet\nStacktrace:\nUnkno",
-   "sek": 74.7
+   "sek": 82.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "плъзгач за звука",
    "ok": true,
    "belezhka": "{'smenia': True, 'plazgach': True, 'plazgach_raboti': True, 'buton': True, 'buton_raboti': True}",
-   "sek": 0.1
+   "sek": 0.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "289x163 @101,539 (екран 402x714), върви",
-   "sek": 7.6
+   "sek": 9.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картина в картина",
    "ok": null,
    "belezhka": "браузърът не поддържа картина в картина – бутонът правилно липсва ({'std': False, 'webkit': False})",
-   "sek": 0.1
+   "sek": 0.2
   }
  ]
 }
