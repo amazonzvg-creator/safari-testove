@@ -1,7 +1,15 @@
 {
- "protsent": 100,
- "ok": 34,
+ "protsent": 97,
+ "ok": 33,
  "proverimi": 34,
- "problemi": [],
+ "problemi": [
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "рийл 9:16 и бутоните в кадъра",
+   "ok": false,
+   "belezhka": "370x657 (=0.5625), кадър 57..714 под хедъра до 57, екран 402x714, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя False",
+   "sek": 7.3
+  }
+ ],
  "np": 4
 }
