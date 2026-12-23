@@ -1,139 +1,139 @@
 {
  "rezhim": "ios",
- "sek": 889,
+ "sek": 737,
  "rezultati": [
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница nachalo",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 28.6
+   "sek": 28.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картинки и скелети",
    "ok": true,
    "belezhka": "картинки 8/8, счупени 0, скелети 0",
-   "sek": 6.1
+   "sek": 6.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница tarsachka",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 7.2
+   "sek": 9.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница vhod",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 16.6
+   "sek": 14.7
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница registratsiya",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 28.8
+   "sek": 19.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "страница marbiton",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 8.5
+   "sek": 10.5
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "рийл 9:16 и бутоните в кадъра",
    "ok": true,
    "belezhka": "370x657 (=0.5625), кадър 57..714 под хедъра до 57, екран 402x714, бутони в кадъра 3/3, SVG 4, звук в кадъра True, звукът се сменя True",
-   "sek": 6.4
+   "sek": 8.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "MarbiTon без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 2.2
+   "sek": 1.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "„Провери пощата си“ (1780)",
    "ok": true,
    "belezhka": "адрес скрит True, „Прати пак (0:..)“ заключен True, „Смени имейла“ True → формата с имейла True, „Към вход“ True, SVG иконка True, побира се True, емоджи False",
-   "sek": 14.1
+   "sek": 20.4
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "React #418 на публичните страници",
    "ok": true,
    "belezhka": "няма React #418 на /, /privacy, /terms, /contact, /register, /login",
-   "sek": 56.5
+   "sek": 48.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео страница",
    "ok": true,
    "belezhka": "отворена",
-   "sek": 21.0
+   "sek": 14.8
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео без емоджи (вкл. ▶)",
    "ok": true,
    "belezhka": "няма",
-   "sek": 1.2
+   "sek": 1.7
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "видео тръгва",
    "ok": true,
-   "belezhka": "старт 7.6 с, повторни „Пусни“ 1, звук вкл. бутон True, {'src': 'https://', 'rs': 4, 'err': None, 'h': 720}, мрежа=[['index.m3u8', 18170, 778, 4772], ['init.mp4', 19522, 741, 1724], ['seg_00000.m4s', 20350, 1825, 2057696]], start={\"prep0\":10448,\"prepAv1\":10473,\"prepDone\":10485,\"begin\":17860,\"src\":17862,\"meta\":19169,\"canplay\":23178,\"playing\":23180}, ev={\"ev\":[[17865,\"play:tap\",1,0,0,0],[17965,\"play\",0,0,0,0],[17965,\"waiting\",0,0,0,0],[19169,\"loadedmetadata\",0,1,0,0],[19170,\"play:meta\",0,1,0,0],[20326,\"playErr:tap:NotAllowedError\",1,1,0,0],[20326,\"playErr:meta:NotAllowedError\",1,1,0,0],[20331,\"pause\",1,1,0,0],[21302,\"play:retap\",1,1,0,0],[21303,\"playErr:retap:NotAllowedError\",1,1,0,0],[21307,\"play\",0,1,1,0],[21307,\"waiting\",0,1,1,0],[23178,\"canplay\",0,3,1,0],[23180,\"playing\",0,3,1,0],[23181,\"play:muted\",0,3,1,0],[23186,\"canplaythrough\",0,4,1,0]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":10448,\"prepAv1\":10473,\"prepDone\":10485,\"begin\":17860,\"src\":17862,\"meta\":19169,\"canplay\":23178,\"playing\":23180},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":17865,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"",
-   "sek": 8.9
+   "belezhka": "старт 7.3 с, повторни „Пусни“ 1, звук вкл. бутон True, {'src': 'https://', 'rs': 4, 'err': None, 'h': 720}, мрежа=[['index.m3u8', 13545, 1181, 4742], ['init.mp4', 15047, 763, 1724], ['seg_00000.m4s', 15865, 1698, 2057696]], start={\"prep0\":9887,\"prepAv1\":9904,\"prepDone\":9906,\"begin\":13265,\"src\":13270,\"meta\":14802,\"canplay\":18484,\"playing\":18489}, ev={\"ev\":[[13271,\"play:tap\",1,0,0,0],[13354,\"play\",0,0,0,0],[13355,\"waiting\",0,0,0,0],[14802,\"loadedmetadata\",0,1,0,0],[14803,\"play:meta\",0,1,0,0],[15847,\"playErr:tap:NotAllowedError\",1,1,0,0],[15847,\"playErr:meta:NotAllowedError\",1,1,0,0],[15849,\"pause\",1,1,0,0],[16482,\"play:retap\",1,1,0,0],[16485,\"playErr:retap:NotAllowedError\",1,1,0,0],[16489,\"play\",0,1,1,0],[16490,\"waiting\",0,1,1,0],[18484,\"canplay\",0,3,1,0],[18489,\"playing\",0,3,1,0],[18489,\"play:muted\",0,3,1,0],[18490,\"canplaythrough\",0,4,1,0]],\"ads\":null}, mrDiag={\"start\":{\"prep0\":9887,\"prepAv1\":9904,\"prepDone\":9906,\"begin\":13265,\"src\":13270,\"meta\":14802,\"canplay\":18484,\"playing\":18489},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":13271,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"ct\"",
+   "sek": 7.6
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "плейър на iPhone = вграден HLS",
    "ok": true,
    "belezhka": "двигател native, превключен False",
-   "sek": 0.4
+   "sek": 0.0
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "превъртане 50/95%",
-   "ok": true,
-   "belezhka": "50%:9222/9349 ms 95%:3581/None ms",
-   "sek": 17.4
+   "ok": false,
+   "belezhka": "50%:СТОИ диагн={\"d\":{\"start\":{\"prep0\":9887,\"prepAv1\":9904,\"prepDone\":9906,\"begin\":13265,\"src\":13270,\"meta\":14802,\"canplay\":18484,\"playing\":18489},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":13271,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":13354,\"e\":\"play\",\"p\":false,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":13355,\"e\":\"waiting\",\"p\":false,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":14802,\"e\":\"loadedmetadata\",\"p\":false,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":14803,\"e\":\"play:meta\",\"p\":false,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15847,\"e\":\"playErr:tap:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15847,\"e\":\"playErr:meta:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15849,\"e\":\"pause\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16482,\"e\":\"play:retap\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16485,\"e\":\"playErr:retap:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16489,\"e\":\"play\",\"p\":false,\"rs\":1,\"m\":true,\"ct\":0},{\"t\":16490,\"e\":\"waiting\",\"p\":false,\"rs\":1,\"m\":true,\"ct\":0},{\"t\":18484,\"e\":\"canplay\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18489,\"e\":\"playing\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18489,\"e\":\"play:muted\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18490,\"e\":\"canplaythrough\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":0},{\"t\":20750,\"e\":\"seeking\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":21732,\"e\":\"stalled\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":36822,\"e\":\"stalled\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":43841,\"e\":\"stalled\",\"p\":fals 95%:СТОИ диагн={\"d\":{\"start\":{\"prep0\":9887,\"prepAv1\":9904,\"prepDone\":9906,\"begin\":13265,\"src\":13270,\"meta\":14802,\"canplay\":18484,\"playing\":18489},\"engine\":\"native\",\"apple\":true,\"mms\":true,\"nativeHls\":true,\"hlsSupported\":null,\"av1\":{\"s720\":false,\"s4k\":false},\"ev\":[{\"t\":13271,\"e\":\"play:tap\",\"p\":true,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":13354,\"e\":\"play\",\"p\":false,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":13355,\"e\":\"waiting\",\"p\":false,\"rs\":0,\"m\":false,\"ct\":0},{\"t\":14802,\"e\":\"loadedmetadata\",\"p\":false,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":14803,\"e\":\"play:meta\",\"p\":false,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15847,\"e\":\"playErr:tap:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15847,\"e\":\"playErr:meta:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":15849,\"e\":\"pause\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16482,\"e\":\"play:retap\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16485,\"e\":\"playErr:retap:NotAllowedError\",\"p\":true,\"rs\":1,\"m\":false,\"ct\":0},{\"t\":16489,\"e\":\"play\",\"p\":false,\"rs\":1,\"m\":true,\"ct\":0},{\"t\":16490,\"e\":\"waiting\",\"p\":false,\"rs\":1,\"m\":true,\"ct\":0},{\"t\":18484,\"e\":\"canplay\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18489,\"e\":\"playing\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18489,\"e\":\"play:muted\",\"p\":false,\"rs\":3,\"m\":true,\"ct\":0},{\"t\":18490,\"e\":\"canplaythrough\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":0},{\"t\":20750,\"e\":\"seeking\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":21732,\"e\":\"stalled\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":36822,\"e\":\"stalled\",\"p\":false,\"rs\":4,\"m\":true,\"ct\":3596.3},{\"t\":43841,\"e\":\"stalled\",\"p\":fals",
+   "sek": 65.2
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "двоен тап ±15 с",
    "ok": null,
    "belezhka": "докосванията не се изпълниха в този драйвер: Message: The calibration overlay has not observed this tap yet\nStacktrace:\nUnkno",
-   "sek": 88.5
+   "sek": 76.9
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "плъзгач за звука",
    "ok": true,
    "belezhka": "{'smenia': True, 'plazgach': True, 'plazgach_raboti': True, 'buton': True, 'buton_raboti': True}",
-   "sek": 0.2
+   "sek": 0.3
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "мини-плейър при скрол",
    "ok": true,
    "belezhka": "289x163 @101,539 (екран 402x714), върви",
-   "sek": 10.2
+   "sek": 8.7
   },
   {
    "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
    "proverka": "картина в картина",
    "ok": null,
    "belezhka": "браузърът не поддържа картина в картина – бутонът правилно липсва ({'std': False, 'webkit': False})",
-   "sek": 0.2
+   "sek": 0.1
   }
  ]
 }
