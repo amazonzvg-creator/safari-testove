@@ -16,6 +16,10 @@ on:
         description: "само при sravni: брой кръгове"
         type: string
         default: "5"
+      mashina:
+        description: "по желание: друга машина (macos-15, macos-14, macos-26 …)"
+        type: string
+        default: ""
   repository_dispatch:
     types: [sled-kachvane]
   push:
@@ -26,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: safari-testove
+  group: safari-testove${{ github.event.inputs.rezhim == 'sravni' && format('-sravni-{0}', github.event.inputs.mashina) || '' }}
   cancel-in-progress: false
 
 env:
@@ -36,7 +40,7 @@ env:
 jobs:
   test:
     name: ${{ matrix.ime }}
-    runs-on: ${{ vars.MAC_RUNNER || 'macos-15-intel' }}
+    runs-on: ${{ github.event.inputs.mashina || vars.MAC_RUNNER || 'macos-15-intel' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
