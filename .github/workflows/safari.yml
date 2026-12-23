@@ -6,7 +6,7 @@ on:
       rezhim:
         description: "sayt = тестовия сайт (иска токен); dim = локална проба на машината"
         type: choice
-        options: [sayt, dim, sravni]
+        options: [sayt, dim, sravni, zhiv]
         default: sayt
       url_a:
         description: "само при sravni: адрес A (само се гледа видео)"
@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: safari-testove${{ github.event.inputs.rezhim == 'sravni' && format('-sravni-{0}-{1}', github.event.inputs.mashina, github.event.inputs.samo) || '' }}
+  group: safari-testove${{ (github.event.inputs.rezhim == 'sravni' || github.event.inputs.rezhim == 'zhiv') && format('-sravni-{0}-{1}', github.event.inputs.mashina, github.event.inputs.samo) || '' }}
   cancel-in-progress: false
 
 env:
@@ -104,8 +104,8 @@ jobs:
           [ "$code" = "200" ] || { echo "::error::Тестовият сайт не отговаря 200 и след 2 мин (HTTP $code) – тестът спира, за да не дава фалшиви грешки"; exit 1; }
 
       # sravni: A (от формата) и B (тестовият сайт) – без тайни, без прокси, без реклами и броячи (да няма фалшиви показвания)
-      - name: Режим сравнение
-        if: env.REZHIM == 'sravni'
+      - name: Режим сравнение или жив сайт
+        if: env.REZHIM == 'sravni' || env.REZHIM == 'zhiv'
         env:
           A: ${{ github.event.inputs.url_a }}
           B: ${{ vars.TEST_URL }}
@@ -117,6 +117,8 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://pagead2.googlesyndication.com/ || true); echo "Рекламният сървър: HTTP $code (очаква се 000)"
           [ "$code" = "000" ] || { echo "::error::Рекламите не са спрени – сравнението не се пуска"; exit 1; }
           { echo "URL_A=$A"; echo "URL_B=$B"; echo "KRAGOVE=${K:-5}"; echo "BEZ_SNIMKI=1"; } >> "$GITHUB_ENV"
+          # жив сайт: пълният набор без регистрацията (тя създава профил и праща писмо) и без записи в броячите
+          if [ "$REZHIM" = "zhiv" ]; then { echo "TEST_URL=$A"; echo "BEZ_PROVERKA=„Провери пощата си“"; echo "BEZ_ZAPIS=1"; } >> "$GITHUB_ENV"; fi
 
       - name: Safari за Mac
         if: matrix.rezhim_ustr == 'mac'
@@ -202,7 +204,7 @@ jobs:
 
   obobshtenie:
     needs: test
-    if: always() && github.event.inputs.rezhim != 'sravni'
+    if: always() && github.event.inputs.rezhim != 'sravni' && github.event.inputs.rezhim != 'zhiv'
     runs-on: ubuntu-latest
     permissions:
       contents: write   # само за клон „rezultati“ (JSON с ОК/проблем, без снимки)

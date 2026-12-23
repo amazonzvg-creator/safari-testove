@@ -53,6 +53,11 @@ def zarezhdane(drv, c, pat):
     drv.get(c["baza"] + pat)
     chakai(drv, "return document.readyState === 'complete'", 40)
     time.sleep(1.5)
+    if os.environ.get("BEZ_ZAPIS") == "1":  # жив сайт: гледане без записи – POST към сайта и пулсът се спират в страницата
+        drv.execute_script(
+            "if(!window.__bezZapis){window.__bezZapis=1;const f=window.fetch.bind(window);window.fetch=(u,o)=>{const m=((o&&o.method)||(u&&u.method)||'GET').toUpperCase();"
+            "return m==='GET'||m==='HEAD'?f(u,o):Promise.resolve(new Response('{}',{status:200,headers:{'content-type':'application/json'}}));};try{navigator.sendBeacon=()=>true;}catch(e){}}"
+        )
     zaglavie = drv.title or ""
     if "cloudflareaccess" in (drv.current_url or "") or "Sign in" in zaglavie:
         return False, "спира на Cloudflare Access (няма/грешен токен)"
@@ -535,6 +540,9 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
 
     def zapishi(ime, fn):
         if samo and not any(ime.startswith(x) for x in samo):
+            return True
+        if os.environ.get("BEZ_PROVERKA") and ime.startswith(os.environ["BEZ_PROVERKA"]):
+            rez.append({"ustroystvo": ustroystvo, "proverka": ime, "ok": None, "belezhka": "пропусната нарочно на живия сайт", "sek": 0})
             return True
         t0 = time.time()
         try:
