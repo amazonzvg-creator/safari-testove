@@ -494,12 +494,38 @@ def hidratatsiya(drv, c, sensoren):
 
 
 def dvigatel(drv, sensoren):
-    """Кой плейър върви (window.__mrDiag.engine). На iPhone/iPad се очаква вграденият HLS на Safari (native),
-    освен ако устройството гладко декодира AV1; на Mac – само се отчита."""
+    """Кой плейър върви (window.__mrDiag.engine). От v1.4.5 на iPhone, iPad и Safari за Mac – винаги вграденият HLS (AirPlay)."""
     d = drv.execute_script("const m=window.__mrDiag||{}; return {e:m.engine||null, f:!!m.fallback};")
-    if not sensoren:
-        return None, f"Mac: двигател {d['e']} (само отчет)"
     return d["e"] == "native", f"двигател {d['e']}, превключен {d['f']}"
+
+
+def airplay(drv, sensoren):
+    """v1.4.5: готов ли е плейърът за AirPlay. Истински телевизор тук няма – проверява се всичко, от което зависи прехвърлянето:
+    адресът е истински (не blob:), предаването е позволено, бутонът го има (iPhone); после се имитира „прехвърлено“
+    (същото събитие, което праща Safari) – видеото трябва да е H.264, да не спира и да има надпис; после – край."""
+    st = """const v=document.querySelector('.mr-player video')||document.querySelector('video');
+      const s=v.currentSrc||v.src||''; const m=/\\/hls\\/([^/]+)\\/index\\.m3u8/.exec(s);
+      return {blob:s.startsWith('blob:'), pl:m?m[1]:(/master\\.m3u8/.test(s)?'master':'?'), dr:v.disableRemotePlayback===true, t:v.currentTime, p:v.paused, err:v.error?v.error.code:null,
+        api:typeof v.webkitShowPlaybackTargetPicker, attr:v.getAttribute('x-webkit-airplay'), btn:document.querySelectorAll('[data-mr-airplay]').length, nad:document.querySelectorAll('[data-mr-air]').length};"""
+    drv.execute_script("const v=document.querySelector('video'); if(v.paused){v.play().catch(()=>{});}")
+    chakai(drv, "const v=document.querySelector('video'); return !v.paused && v.readyState>=3;", 15)
+    a = drv.execute_script(st)
+    if a["api"] != "function":
+        return (not a["blob"]) and (not a["dr"]), f"този Safari няма AirPlay API (симулатор) – адресът: {a}"
+    imit = """const v=document.querySelector('.mr-player video')||document.querySelector('video');
+      Object.defineProperty(v,'webkitCurrentPlaybackTargetIsWireless',{get:()=>arguments_on,configurable:true}); v.dispatchEvent(new Event('webkitcurrentplaybacktargetiswirelesschanged'));"""
+    drv.execute_script("const arguments_on=true;" + imit)
+    time.sleep(3)
+    chakai(drv, "const v=document.querySelector('video'); return !v.paused && v.readyState>=3;", 15)
+    b = drv.execute_script(st)
+    time.sleep(2)
+    b2 = drv.execute_script(st)
+    drv.execute_script("const arguments_on=false;" + imit)
+    time.sleep(1)
+    k = drv.execute_script(st)
+    ok = (not a["blob"]) and (not a["dr"]) and a["attr"] == "allow" and (a["btn"] == 1 or not sensoren) and (not b["blob"]) and b["pl"].startswith("720p") \
+        and b["nad"] == 1 and b2["t"] > b["t"] and abs(b["t"] - a["t"]) < 25 and k["nad"] == 0 and k["err"] is None
+    return ok, f"преди {a} | прехвърлено {b} → {round(b2['t'] - b['t'], 1)} с | край {k}"
 
 
 def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
@@ -542,6 +568,7 @@ def pusni_vsichko(drv, c, ustroystvo, papka, sensoren):
         return rez
     zapishi("плейър на iPhone = вграден HLS", lambda: dvigatel(drv, sensoren))
     zapishi("превъртане 50/95%", lambda: prevartane(drv))
+    zapishi("AirPlay – готов ли е плейърът", lambda: airplay(drv, sensoren))
     if sensoren:
         zapishi("двоен тап ±15 с", lambda: dvoen_tap(drv))
     else:

@@ -6,8 +6,16 @@ on:
       rezhim:
         description: "sayt = тестовия сайт (иска токен); dim = локална проба на машината"
         type: choice
-        options: [sayt, dim]
+        options: [sayt, dim, sravni]
         default: sayt
+      url_a:
+        description: "само при sravni: адрес A (само се гледа видео)"
+        type: string
+        default: ""
+      kragove:
+        description: "само при sravni: брой кръгове"
+        type: string
+        default: "5"
   repository_dispatch:
     types: [sled-kachvane]
   push:
@@ -91,11 +99,26 @@ jobs:
           echo "Тестовият сайт през проксито: HTTP $code"
           [ "$code" = "200" ] || { echo "::error::Тестовият сайт не отговаря 200 и след 2 мин (HTTP $code) – тестът спира, за да не дава фалшиви грешки"; exit 1; }
 
+      # sravni: A (от формата) и B (тестовият сайт) – без тайни, без прокси, без реклами и броячи (да няма фалшиви показвания)
+      - name: Режим сравнение
+        if: env.REZHIM == 'sravni'
+        env:
+          A: ${{ github.event.inputs.url_a }}
+          B: ${{ vars.TEST_URL }}
+          K: ${{ github.event.inputs.kragove }}
+        run: |
+          [ -n "$A" ] && [ -n "$B" ] || { echo "::error::Липсва адрес A или TEST_URL"; exit 1; }
+          for h in pagead2.googlesyndication.com tpc.googlesyndication.com googleads.g.doubleclick.net pubads.g.doubleclick.net securepubads.g.doubleclick.net imasdk.googleapis.com fundingchoicesmessages.google.com ep1.adtrafficquality.google ep2.adtrafficquality.google www.googletagmanager.com www.google-analytics.com; do echo "127.0.0.1 $h"; echo "::1 $h"; done | sudo tee -a /etc/hosts >/dev/null
+          sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder || true
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://pagead2.googlesyndication.com/ || true); echo "Рекламният сървър: HTTP $code (очаква се 000)"
+          [ "$code" = "000" ] || { echo "::error::Рекламите не са спрени – сравнението не се пуска"; exit 1; }
+          { echo "URL_A=$A"; echo "URL_B=$B"; echo "KRAGOVE=${K:-5}"; echo "BEZ_SNIMKI=1"; } >> "$GITHUB_ENV"
+
       - name: Safari за Mac
         if: matrix.rezhim_ustr == 'mac'
         run: |
           sudo safaridriver --enable
-          python testove/pusni.py --rezhim mac
+          if [ "$REZHIM" = "sravni" ]; then python testove/sravni.py --rezhim mac; else python testove/pusni.py --rezhim mac; fi
 
       - name: iPhone симулатор + Appium
         if: matrix.rezhim_ustr == 'ios'
@@ -153,12 +176,13 @@ jobs:
             echo "::notice::Обратно прокси за iPhone: /api/health HTTP $code"
             export TEST_URL=$LOCAL_BASE
           fi
+          if [ "$REZHIM" = "sravni" ]; then python testove/sravni.py --rezhim ios --udid "$UDID" --ime "$IME"; exit $?; fi
           python testove/pusni.py --rezhim ios --udid "$UDID" --ime "$IME" || echo "::warning::pusni.py ios върна грешка; appium: $(grep -i -m3 error /tmp/appium.log | tr '\n' ' ' | cut -c1-300)"
           if [ -n "$REC" ]; then kill -INT $REC || true; sleep 3; fi
 
       # Публично хранилище: при sayt се качва САМО JSON (без снимки/видео на клиентско съдържание)
       - name: Качване на резултатите (sayt – само JSON)
-        if: always() && env.REZHIM == 'sayt'
+        if: always() && env.REZHIM != 'dim'
         uses: actions/upload-artifact@v4
         with:
           name: izhod-${{ matrix.rezhim_ustr }}
@@ -174,7 +198,7 @@ jobs:
 
   obobshtenie:
     needs: test
-    if: always()
+    if: always() && github.event.inputs.rezhim != 'sravni'
     runs-on: ubuntu-latest
     permissions:
       contents: write   # само за клон „rezultati“ (JSON с ОК/проблем, без снимки)
