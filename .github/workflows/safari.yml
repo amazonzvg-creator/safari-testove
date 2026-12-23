@@ -16,6 +16,10 @@ on:
         description: "само при sravni: брой кръгове"
         type: string
         default: "5"
+      samo:
+        description: "по желание: само mac или само ios"
+        type: string
+        default: ""
       mashina:
         description: "по желание: друга машина (macos-15, macos-14, macos-26 …)"
         type: string
@@ -30,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: safari-testove${{ github.event.inputs.rezhim == 'sravni' && format('-sravni-{0}', github.event.inputs.mashina) || '' }}
+  group: safari-testove${{ github.event.inputs.rezhim == 'sravni' && format('-sravni-{0}-{1}', github.event.inputs.mashina, github.event.inputs.samo) || '' }}
   cancel-in-progress: false
 
 env:
@@ -45,11 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - ime: Safari Mac
-            rezhim_ustr: mac
-          - ime: iPhone симулатор
-            rezhim_ustr: ios
+        include: ${{ fromJSON(github.event.inputs.samo == 'mac' && '[{"ime":"Safari Mac","rezhim_ustr":"mac"}]' || github.event.inputs.samo == 'ios' && '[{"ime":"iPhone симулатор","rezhim_ustr":"ios"}]' || '[{"ime":"Safari Mac","rezhim_ustr":"mac"},{"ime":"iPhone симулатор","rezhim_ustr":"ios"}]') }}
     steps:
       - uses: actions/checkout@v4
 
