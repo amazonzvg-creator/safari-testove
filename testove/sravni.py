@@ -26,12 +26,40 @@ SAST = """const v=document.querySelector('.mr-player video')||document.querySele
 return v?{t:v.currentTime,d:v.duration,p:v.paused,s:v.seeking,rs:v.readyState,ns:v.networkState,err:v.error?v.error.code:null,e:m.engine||null,blob:(v.currentSrc||'').startsWith('blob:')}:null;"""
 
 
+VARVI = "const v=document.querySelector('.mr-player video')||document.querySelector('video'); return !!v && !v.paused && !v.seeking && v.readyState>=3;"
+
+
+def istinski_varvi(drv, sek):
+    """Върви ли наистина: не е на пауза и времето расте. Ако плейърът е върнал „Пусни“ (отказан play) – натиска пак, както човек."""
+    kraj, natisk = time.time() + sek, 0
+    while time.time() < kraj:
+        if drv.execute_script(VARVI):
+            a = drv.execute_script(SAST)["t"]
+            time.sleep(1)
+            if drv.execute_script(SAST)["t"] > a + 0.2:
+                return True, natisk
+        bl = drv.find_elements("css selector", '[data-mr-blocked="1"]')
+        if bl and natisk < 4:
+            try:
+                bl[0].click()
+            except Exception:
+                drv.execute_script("arguments[0].click()", bl[0])
+            natisk += 1
+        time.sleep(0.4)
+    return False, natisk
+
+
 def edin_krag(drv, c, sensoren):
+    # всеки кръг е като първо отваряне: запомненото място от предишния кръг лъже, че видеото е тръгнало
+    proverki.zarezhdane(drv, c, "/privacy")
+    drv.execute_script("try{localStorage.clear();sessionStorage.clear();}catch(e){}")
     ok, bel = proverki.zarezhdane(drv, c, c["stranitsi"]["video"])
     drv.execute_script(BEZ_ZAPIS)
     r = {"versia": drv.execute_script(VERSIA), "seeks": []}
     t0 = time.time()
     tr, bel = proverki.pusni(drv, c, 40)
+    if tr:
+        tr, r["pak_pusni"] = istinski_varvi(drv, 40)
     r["tragva"] = bool(tr)
     r["start_s"] = round(time.time() - t0, 1)
     if not tr:
@@ -42,7 +70,7 @@ def edin_krag(drv, c, sensoren):
     for f in TOCHKI:
         t1 = time.time()
         drv.execute_script("const v=document.querySelector('.mr-player video')||document.querySelector('video'); v.currentTime=v.duration*arguments[0];", f)
-        gotov = proverki.chakai(drv, "const v=document.querySelector('.mr-player video')||document.querySelector('video'); return !v.seeking && v.readyState>=3;", 30, 0.2)
+        gotov = proverki.chakai(drv, VARVI, 30, 0.2)
         sek = round(time.time() - t1, 1)
         a = drv.execute_script(SAST)
         time.sleep(1.5)
@@ -51,9 +79,12 @@ def edin_krag(drv, c, sensoren):
         x = {"f": f, "ok": bool(varvi), "sek": sek}
         if not varvi:
             x["sast"] = b
-            # засяда ли завинаги, или само е бавно: още 60 секунди
-            x["posle"] = proverki.chakai(drv, "const v=document.querySelector('.mr-player video')||document.querySelector('video'); return !v.seeking && !v.paused && v.readyState>=3;", 60, 0.5)
+            x["vid"] = "на пауза" if b["p"] else ("още търси мястото" if b["s"] else "не тече")
+            x["posle"] = proverki.chakai(drv, VARVI, 30, 0.5)  # засяда завинаги или само е бавно
             x["posle_s"] = round(time.time() - t1, 1)
+            x["ev"] = drv.execute_script("try{return ((window.__mrDiag||{}).ev||[]).slice(-8).map(e=>[Math.round(e.t),e.e,e.p?1:0,e.rs])}catch(e){return null}")
+            if not x["posle"]:
+                istinski_varvi(drv, 20)
         r["seeks"].append(x)
     return r
 
