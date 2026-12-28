@@ -1,7 +1,15 @@
 {
- "protsent": 100,
- "ok": 37,
- "proverimi": 37,
- "problemi": [],
- "np": 3
+ "protsent": 97,
+ "ok": 29,
+ "proverimi": 30,
+ "problemi": [
+  {
+   "ustroystvo": "iPhone 17 Pro (iOS 26.2)",
+   "proverka": "видео страница",
+   "ok": false,
+   "belezhka": "грешка: Alert Text: None",
+   "sek": 47.0
+  }
+ ],
+ "np": 1
 }
